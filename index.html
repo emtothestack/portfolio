@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emiliano Alatorre — Web Design, UX &amp; Automation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;700&family=Geist:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  
+</head>
+<body>
+  <!-- Fullscreen intro greeting -->
+  <div id="preloader" aria-hidden="true">
+    <span id="preloader-word">Hello</span>
+  </div>
+
+  <main class="page">
+    <section class="hero">
+      <div class="hero-content">
+        <h1>
+            <span id="hero-greeting" class="greeting-word">Hello</span> I am Emiliano!<br>
+            <span id="hero-role" class="role-word">a web designer</span><br>
+            based in Helsinki!
+        </h1>
+
+
+
+        <p class="subheadline">
+          I design websites with UX in mind, automate processes, and am currently teaching myself computer science to understand what is under the hood—so I can build things myself, fix code, and collaborate better with software engineers. I build with Webflow, HTML, CSS, and JavaScript, alongside a study module in Information Systems Science with Python.
+        </p>
+
+        <div class="cta-row">
+          <a class="btn" href="#work">Check out my work!</a>
+          <a class="btn secondary" href="#contact">Check out my CV</a>
+        </div>
+      </div>
+
+      <div class="hero-media">
+        <img
+          src="images/emiliano.jpg"
+          alt="Portrait of Emiliano Alatorre"
+          class="hero-photo"
+        >
+      </div>
+    </section>
+
+    <section id="work" class="section reveal">
+      <h2>Selected Work</h2>
+      <div class="projects-grid">
+        <article class="card">
+          <span class="badge">Web &amp; Automation</span>
+          <h3>Europass Site + Automated Newsletter</h3>
+          <p>Custom web design, responsive layout implementation, and automated RSS-to-newsletter workflow.</p>
+        </article>
+
+        <article class="card">
+          <span class="badge">UX &amp; Web Design</span>
+          <h3>Hotel RSJ</h3>
+          <p>Custom website architecture and event inquiry flow designed for clarity and conversion.</p>
+        </article>
+
+        <article class="card">
+          <span class="badge">Python &amp; Workflow</span>
+          <h3>Data Chaser</h3>
+          <p>Client onboarding tracker that monitors missing deliverables and automates deadline reminders.</p>
+        </article>
+
+        <article class="card">
+          <span class="badge">Email &amp; Surveys</span>
+          <h3>Event Campaigns &amp; Embedded Survey</h3>
+          <p>Personalized event email campaigns with embedded one-click feedback collection.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="section reveal">
+      <h2>Get in Touch</h2>
+      <form id="contact-form">
+        <label for="form-first-name">
+          First Name
+          <input id="form-first-name" type="text" name="first_name" placeholder="Your name" autocomplete="given-name">
+        </label>
+
+        <label for="form-email">
+          Email
+          <input id="form-email" type="email" name="email" placeholder="you@example.com" required autocomplete="email">
+        </label>
+
+        <label for="form-message">
+          Message
+          <textarea id="form-message" name="message" placeholder="Tell me about a project, role, or request my CV..."></textarea>
+        </label>
+
+        <button type="submit">Send message</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
