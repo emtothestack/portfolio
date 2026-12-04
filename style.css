@@ -124,7 +124,7 @@ h2 {
   letter-spacing: 0.1em;
 }
 
-/* Fixed right-side vertical navigation (always 3 items tall, transparent bg) */
+/* Fixed right-side vertical navigation (always 3 items tall, transparent bg on desktop) */
 .hero-nav {
   position: fixed;
   top: 50%;
@@ -142,10 +142,8 @@ h2 {
   font-weight: 500;
   letter-spacing: -0.01em;
   z-index: 20;
-  transition: border-color 0.25s ease;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
 }
-
-
 
 .hero-nav.on-pink {
   border-left-color: rgba(47, 45, 48, 0.35);
@@ -436,8 +434,8 @@ input:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visib
   }
 }
 
-/* Tablets & smaller viewports */
-@media (max-width: 900px) {
+/* Tablets, small laptops & mobile viewports: bottom dock nav */
+@media (max-width: 1200px) {
   .page-shell {
     flex-direction: column;
   }
@@ -448,23 +446,45 @@ input:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visib
   }
 
   .hero {
-    padding: 3rem 0;
+    padding: 3.5rem 0 6.5rem;
   }
 
   .hero-nav {
-    position: static;
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
     transform: none;
-    order: -1;
     width: 100%;
-    margin: 1.5rem 0 0;
-    padding: 0 2rem 0.85rem;
+    margin: 0;
+    padding: 0.9rem 2rem;
     flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: flex-start;
+    flex-wrap: nowrap;
+    justify-content: space-around;
     align-items: center;
-    gap: 1.25rem;
+    gap: 1rem;
+    background: var(--ink);
     border-left: none;
-    border-bottom: 1px solid rgba(255, 232, 240, 0.35);
+    border-top: 1px solid rgba(255, 232, 240, 0.24);
+    z-index: 30;
+  }
+
+  .hero-nav.on-pink {
+    background: var(--pink);
+    border-top-color: rgba(47, 45, 48, 0.24);
+  }
+
+  .hero-nav a:hover {
+    transform: none;
+  }
+
+  #contact {
+    padding-bottom: 7.5rem;
+  }
+
+  #footer {
+    padding-bottom: 5.5rem;
   }
 }
 
@@ -479,7 +499,8 @@ input:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visib
   }
 
   .hero-nav {
-    padding: 0 1.25rem 0.85rem;
+    padding: 0.85rem 1.25rem;
+    font-size: 0.88rem;
   }
 
   .hero-line {
@@ -498,7 +519,7 @@ input:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visib
   }
 
   #contact {
-    padding: 1.75rem 0 4rem;
+    padding: 1.75rem 0 7rem;
   }
 
   .projects-grid {
