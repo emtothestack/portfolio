@@ -1,13 +1,11 @@
 const greetings = [
-  "Hello",
-  "Hola",
-  "Moi",
-  "Oi",
-  "Hej",
-  "やあ",
-  "Ciao",
-  "Salut",
-  "Γεια",
+  "Hello!",
+  "Hola!",
+  "Moi!",
+  "Oi!",
+  "Hej!",
+  "Ciao!",
+  "Salut!",
 ];
 
 const roles = [

@@ -1,10 +1,11 @@
 :root {
-  --bg-page: #ffffff;       /* Clean editorial off-white */
-  --accent-orange: #d8eb7a; /* Punchy signal/blood orange */
-  --ink: #0a0a0a;           /* Pitch black */
-  --muted: #4a4a4a;         /* Clean dark grey */
+  --pink: #FFE8F0;
+  --ink: #2F2D30;
+  --rose: #AF5D63;
+  --sage: #90A583;
+  --sky: #7BB2D9;
   --white: #ffffff;
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 *, *::before, *::after {
@@ -16,22 +17,29 @@ html {
 }
 
 body {
-  margin: 0 auto;
-  max-width: 1080px;
-  padding: 3rem 1.5rem 5rem;
-  background: var(--bg-page);
-  color: var(--ink);
+  margin: 0;
+  padding: 0;
+  background: var(--ink);
+  color: var(--pink);
   font-family: "Geist", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
   font-size: 1.0625rem;
   line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* 1. Black & white preloader overlay */
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* 1. Preloader overlay */
 #preloader {
   position: fixed;
   inset: 0;
   background: var(--ink);
-  color: var(--white);
+  color: var(--pink);
   display: grid;
   place-items: center;
   z-index: 50;
@@ -45,28 +53,28 @@ body {
 }
 
 #preloader-word {
-  color: var(--white);
-  font-size: clamp(2.5rem, 8vw, 3.75rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  color: var(--pink);
+  font-family: "Syne", sans-serif;
+  font-size: clamp(2.25rem, 5vw, 3.25rem);
+  font-weight: 800;
+  letter-spacing: -0.06em;
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
 }
 
 #preloader.done #preloader-word {
-  transform: translateY(-28px) scale(0.88);
+  transform: translateY(-20px);
   opacity: 0;
 }
 
-/* 2. Two-column editorial hero */
+/* 2. Full-height hero with right-side navigation */
 .hero {
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
+  display: flex;
   align-items: center;
-  gap: 3rem;
-  min-height: 72vh;
+  min-height: 100vh;
+  padding: 4rem 0;
   opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(12px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 body.loaded .hero {
@@ -74,73 +82,94 @@ body.loaded .hero {
   transform: translateY(0);
 }
 
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 5rem;
+}
+
 .hero-content {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  max-width: 836px;
   min-width: 0;
 }
 
-h1 {
-  margin: 0 0 1.25rem;
-  font-size: clamp(2.1rem, 4.2vw, 3.1rem);
+.hero-line {
+  margin: 0;
+  color: inherit;
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(2.1rem, 3.8vw, 3.125rem);
   font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  line-height: 0.96;
+  letter-spacing: -0.06em;
 }
 
-.hero-media {
-  width: 100%;
-  display: flex;
-  justify-content: flex-end;
-}
-
-.hero-photo {
-  width: 260px;
-  height: 310px;
-  flex-shrink: 0;
-  object-fit: cover;
-  object-position: center 20%;
-  border-radius: 1.25rem;
-  transform: rotate(1.5deg);
-  transition: transform 0.25s ease;
-}
-
-.hero-photo:hover {
-  transform: rotate(0deg) translateY(-3px);
+h1.hero-line {
+  margin-bottom: 1.5rem;
 }
 
 h2 {
-  margin: 4rem 0 1.5rem;
-  font-size: 1.5rem;
+  margin: 0 0 1.75rem;
+  color: var(--pink);
+  font-family: "Geist Mono", monospace;
+  font-size: 0.85rem;
   font-weight: 700;
-  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
 }
 
-/* Cycling greeting word with signal-orange highlight */
+/* Right-side vertical navigation */
+.hero-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-left: 2.25rem;
+  border-left: 1px solid rgba(255, 232, 240, 0.35);
+  font-family: "Geist Mono", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.hero-nav a {
+  color: var(--pink);
+  text-decoration: none;
+  padding-bottom: 2px;
+  border-bottom: 1.5px solid transparent;
+  transition: border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.hero-nav a:hover {
+  color: var(--sky);
+  border-bottom-color: var(--sky);
+  transform: translateX(-3px);
+}
+
+/* Greeting & role accents */
 .greeting-word {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 4.5ch;
-  padding: 0 0.25rem;
-  font-family: "Geist", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK SC", "Noto Sans Arabic", sans-serif;
-  background: var(--accent-orange);
-  color: var(--ink);
-  text-shadow: 2px 2px 0 var(--white);
-  vertical-align: baseline;
+  display: inline-block;
+  color: inherit;
+  font-family: "Syne", "Unbounded", sans-serif;
+  font-weight: 800;
   white-space: nowrap;
-  transition: opacity 0.16s ease, transform 0.16s ease; 
-  transform: rotate(-1.5deg);
+  transition: opacity 0.16s ease, transform 0.16s ease;
 }
 
+.greeting-word.fading {
+  opacity: 0;
+  transform: translateY(4px);
+}
 
 .role-word {
   display: inline-block;
   text-decoration: underline;
-  text-decoration-color: var(--accent-orange);
-  text-decoration-thickness: 3px;
-  text-underline-offset: 5px;
+  text-decoration-color: var(--ink);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
   transition: opacity 0.16s ease, transform 0.16s ease;
 }
 
@@ -150,135 +179,206 @@ h2 {
 }
 
 .subheadline {
-  margin: 0 0 1.75rem;
+  margin: 0 0 2rem;
+  max-width: 60ch;
+  font-family: "Geist Mono", sans-serif;
   font-size: 1.125rem;
-  color: var(--ink);
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--pink);
 }
 
-
-/* 3. Buttons: Black primary + Signal Orange secondary */
+/* Buttons */
 .cta-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: 0.85rem;
 }
 
 .btn, button {
-  display: inline-block;
-  padding: 0.85rem 1.6rem;
-  background: var(--ink);
-  color: var(--white);
-  font: inherit;
-  font-size: 1rem;
-  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.75rem;
+  background: var(--rose);
+  color: var(--pink);
+  font-family: "Geist Mono", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
   text-decoration: none;
-  border: 2px solid var(--ink);
-  border-radius: 0.25rem;
+  border: 1.5px solid var(--rose);
+  border-radius: 0.5rem;
   cursor: pointer;
   transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
 }
 
 .btn.secondary {
-  background: var(--accent-orange);
-  color: var(--ink);
-  border-color: var(--ink);
+  background: var(--pink);
+  color: var(--rose);
+  border-color: var(--pink);
 }
 
 .btn:hover, button:hover {
-  background: var(--white);
+  background: var(--sage);
   color: var(--ink);
-  border-color: var(--ink);
+  border-color: var(--sage);
   transform: translateY(-2px);
 }
 
-/* Clean borderless editorial project grid */
+.btn.secondary:hover {
+  background: var(--sage);
+  color: var(--ink);
+  border-color: var(--sage);
+}
+
+/* 3. Full-bleed pink Work section */
+#work {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background: var(--pink);
+  color: var(--ink);
+  padding: 5rem 0;
+}
+
+#work h2,
+#work h3,
+#work p,
+#work .badge {
+  color: var(--ink);
+}
+
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2.25rem 2.5rem;
+  gap: 2.5rem 3rem;
 }
 
 .card {
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
-  padding: 0.5rem 0;
+  gap: 0.55rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(47, 45, 48, 0.25);
   background: transparent;
-  transition: transform 0.2s ease;
+  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
 .card:hover {
   transform: translateY(-2px);
+  border-top-color: var(--ink);
 }
 
 .badge {
   align-self: flex-start;
   font-family: "Geist Mono", monospace;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.02em;
-  color: var(--ink);
 }
 
 .card h3 {
   margin: 0;
+  font-family: "Geist", sans-serif;
   font-size: 1.25rem;
-  font-weight: 700;
+  font-weight: 600;
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+
+.card:hover h3 {
+  transform: translateX(3px);
+  color: var(--rose);
 }
 
 .card p {
   margin: 0;
-  color: var(--muted);
 }
 
-/* Clean editorial contact form */
+/* 4. About & Contact on dark ink ground */
+#about {
+  padding: 5rem 0 2.5rem;
+}
+
+.about-copy {
+  max-width: 65ch;
+  margin: 0;
+  color: rgba(255, 232, 240, 0.86);
+}
+
+#contact {
+  padding: 2.5rem 0 5.5rem;
+}
+
 form {
   display: grid;
-  gap: 1.25rem;
+  gap: 1.35rem;
   max-width: 680px;
-  padding: 0.5rem 0;
-  background: transparent;
+  padding: 0.25rem 0;
 }
 
 label {
   display: grid;
-  gap: 0.45rem;
+  gap: 0.5rem;
+  color: var(--pink);
   font-family: "Geist Mono", monospace;
-  font-size: 0.9rem;
+  font-size: 0.8rem;
   font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 
 form input, textarea {
   width: 100%;
-  padding: 0.75rem 0;
-  background: transparent;
-  color: var(--ink);
-  font: inherit;
+  padding: 0.8rem 1rem;
+  background: rgba(255, 232, 240, 0.04);
+  color: var(--pink);
+  font-family: "Geist", sans-serif;
+  font-size: 1rem;
   font-weight: 400;
-  border: none;
-  border-bottom: 2px solid var(--ink);
-  border-radius: 0;
+  border: 1px solid rgba(255, 232, 240, 0.28);
+  border-radius: 0.5rem;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+form input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--sky);
+  background: rgba(255, 232, 240, 0.07);
 }
 
 form input::placeholder, textarea::placeholder {
-  font-family: "Geist Mono", monospace;
-  font-size: 0.9rem;
-  color: var(--muted);
+  color: rgba(255, 232, 240, 0.45);
 }
 
 textarea {
-  min-height: 5rem;
+  min-height: 5.5rem;
   resize: vertical;
 }
 
 form button {
   justify-self: start;
-  margin-top: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+/* 5. Full-bleed pink Footer */
+#footer {
+  width: 100%;
+  background: var(--pink);
+  color: var(--ink);
+  padding: 2.25rem 0;
+}
+
+#footer p {
+  margin: 0;
+  color: var(--ink);
+  font-family: "Geist Mono", monospace;
+  font-size: 0.85rem;
 }
 
 /* Focus rings */
 input:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible {
-  outline: 2px solid var(--accent-orange);
+  outline: 2px solid var(--rose);
   outline-offset: 4px;
 }
 
@@ -296,7 +396,7 @@ input:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visib
 
 /* Reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
-  .hero, .reveal, .card, .btn, button, #preloader, #preloader-word, .greeting-word, .role-word, .hero-photo {
+  .hero, .reveal, .card, .card h3, .btn, button, #preloader, #preloader-word, .greeting-word, .role-word {
     transition: none;
   }
   .hero, .reveal {
@@ -308,58 +408,60 @@ input:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visib
 /* Tablets & smaller viewports */
 @media (max-width: 900px) {
   .hero {
+    padding: 3rem 0;
+  }
+
+  .hero-inner {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
-    min-height: auto;
+    gap: 2.5rem;
   }
 
-  .hero-media {
+  .hero-nav {
     order: -1;
-    display: flex;
-    justify-content: center;
-    width: 100%;
-  }
-
-  .hero-photo {
-    display: block;
-    width: 110px;
-    height: 110px;
-    margin: 0 auto;
-    border-radius: 50%;
-    transform: none;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 1.25rem;
+    padding-left: 0;
+    padding-bottom: 0.85rem;
+    border-left: none;
+    border-bottom: 1px solid rgba(255, 232, 240, 0.35);
   }
 }
 
 /* Mobile phones */
 @media (max-width: 600px) {
   body {
-    padding: 1.75rem 1rem 3.5rem;
     font-size: 1rem;
   }
 
-  h1 {
-    font-size: 1.85rem;
-    line-height: 1.2;
+  .container {
+    padding: 0 1.25rem;
   }
 
-  .greeting-word {
-    width: auto;
-    min-width: 4.5ch;
+  .hero-line {
+    font-size: 1.9rem;
+    line-height: 1.04;
+    letter-spacing: -0.05em;
   }
 
-  h2 {
-    margin-top: 2.5rem;
+  #work {
+    min-height: auto;
+    padding: 3.5rem 0;
+  }
+
+  #about {
+    padding: 3.5rem 0 1.75rem;
+  }
+
+  #contact {
+    padding: 1.75rem 0 4rem;
   }
 
   .projects-grid {
     grid-template-columns: 1fr;
     gap: 1.75rem;
-  }
-
-  .hero-photo {
-    width: 110px;
-    height: 110px;
-    margin: 0 auto;
   }
 
   .cta-row {
