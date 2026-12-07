@@ -64,7 +64,7 @@ body {
 
 #preloader-word {
   color: var(--pink);
-  font-family: "Syne", sans-serif;
+  font-family: "Unbounded", sans-serif;
   font-size: clamp(2.25rem, 5vw, 3.25rem);
   font-weight: 800;
   letter-spacing: -0.06em;
@@ -115,13 +115,13 @@ h1.hero-line {
 }
 
 h2 {
-  margin: 0 0 1.75rem;
+  margin: 0 0 2.25rem;
   color: var(--pink);
-  font-family: "Geist Mono", monospace;
-  font-size: 0.85rem;
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(1.6rem, 2.8vw, 2.25rem);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  line-height: 1.05;
+  letter-spacing: -0.05em;
 }
 
 /* Fixed right-side vertical navigation (always 3 items tall, transparent bg on desktop) */
@@ -181,7 +181,7 @@ h2 {
 .greeting-word {
   display: inline-block;
   color: inherit;
-  font-family: "Syne", "Unbounded", sans-serif;
+  font-family: "Unbounded", sans-serif;
   font-weight: 800;
   white-space: nowrap;
   transition: opacity 0.16s ease, transform 0.16s ease;
@@ -286,8 +286,6 @@ h2 {
 
 .card {
   display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
   padding-top: 1.25rem;
   border-top: 1px solid rgba(47, 45, 48, 0.25);
   background: transparent;
@@ -297,6 +295,15 @@ h2 {
 .card:hover {
   transform: translateY(-2px);
   border-top-color: var(--ink);
+}
+
+.card-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  width: 100%;
+  color: inherit;
+  text-decoration: none;
 }
 
 .badge {
@@ -315,7 +322,8 @@ h2 {
   transition: transform 0.18s ease, color 0.18s ease;
 }
 
-.card:hover h3 {
+.card-link:hover h3,
+.card-link:focus-visible h3 {
   transform: translateX(3px);
   color: var(--rose);
 }
@@ -433,6 +441,211 @@ input:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visib
     transform: none;
   }
 }
+
+/* 6. Case study pages (matching #work pink surface & hairline system) */
+body.case-study-page {
+  background: var(--pink);
+  color: var(--ink);
+}
+
+.case-study {
+  padding: 4.5rem 0 6rem;
+}
+
+.case-study-inner {
+  max-width: 836px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 2.25rem;
+  color: var(--ink);
+  font-family: "Geist Mono", monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1.5px solid transparent;
+  transition: color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.back-link:hover {
+  color: var(--rose);
+  border-bottom-color: var(--rose);
+  transform: translateX(-3px);
+}
+
+.case-header {
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(47, 45, 48, 0.25);
+}
+
+.case-header .badge {
+  display: block;
+  margin-bottom: 0.85rem;
+  color: var(--ink);
+}
+
+.case-title {
+  margin: 0 0 1.25rem;
+  color: var(--ink);
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.case-lead {
+  margin: 0 0 2rem;
+  max-width: 62ch;
+  font-family: "Geist Mono", monospace;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.case-meta {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem 1.5rem;
+  margin: 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(47, 45, 48, 0.25);
+}
+
+.case-meta dt {
+  margin-bottom: 0.3rem;
+  font-family: "Geist Mono", monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(47, 45, 48, 0.7);
+}
+
+.case-meta dd {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.case-meta a {
+  color: var(--rose);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.case-meta a:hover {
+  color: var(--ink);
+}
+
+.case-section {
+  padding: 2.75rem 0;
+  border-bottom: 1px solid rgba(47, 45, 48, 0.25);
+}
+
+.case-section:last-of-type {
+  border-bottom: none;
+}
+
+.case-study h2 {
+  color: var(--ink);
+  margin-bottom: 1.35rem;
+}
+
+.case-subsection {
+  margin-top: 2.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(47, 45, 48, 0.16);
+}
+
+.case-subsection:first-of-type {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.case-study h3 {
+  margin: 0 0 0.75rem;
+  color: var(--ink);
+  font-family: "Geist", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.case-study p {
+  margin: 0 0 1.1rem;
+  max-width: 66ch;
+  color: var(--ink);
+}
+
+.case-study p:last-child {
+  margin-bottom: 0;
+}
+
+.case-figure {
+  margin: 1.75rem 0 0.25rem;
+}
+
+.case-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(47, 45, 48, 0.25);
+  border-radius: 0.5rem;
+}
+
+.figure-placeholder {
+  display: grid;
+  place-items: center;
+  min-height: 240px;
+  padding: 2rem;
+  text-align: center;
+  background: rgba(47, 45, 48, 0.05);
+  border: 1px dashed rgba(47, 45, 48, 0.4);
+  border-radius: 0.5rem;
+  font-family: "Geist Mono", monospace;
+  font-size: 0.85rem;
+  color: rgba(47, 45, 48, 0.75);
+}
+
+.case-figure figcaption {
+  margin-top: 0.6rem;
+  font-family: "Geist Mono", monospace;
+  font-size: 0.8rem;
+  color: rgba(47, 45, 48, 0.75);
+}
+
+.case-bottom-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 1.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(47, 45, 48, 0.25);
+}
+
+body.case-study-page #footer {
+  border-top: 1px solid rgba(47, 45, 48, 0.25);
+}
+
+@media (max-width: 768px) {
+  .case-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .case-study {
+    padding: 3rem 0 6.5rem;
+  }
+
+  .case-meta {
+    grid-template-columns: 1fr;
+  }
+}
+
 
 /* Tablets, small laptops & mobile viewports: bottom dock nav */
 @media (max-width: 1200px) {

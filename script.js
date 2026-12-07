@@ -5,7 +5,7 @@ const greetings = [
   "Oi!",
   "Hej!",
   "Ciao!",
-  "Salut!",
+  "Bonjour!",
 ];
 
 const roles = [
@@ -22,20 +22,57 @@ const heroRole = document.getElementById("hero-role");
 
 let index = 0;
 const preloaderCount = 5;
+const seenPreloader = sessionStorage.getItem("preloaderSeen") === "1";
+const returningToWork = sessionStorage.getItem("returnToWork") === "1";
 
-// 1. Preloader sequence (0.4s per word), then smooth reveal into hero
-const introInterval = setInterval(() => {
-  index++;
-  if (index < preloaderCount) {
-    preloaderWord.textContent = greetings[index];
-  } else {
-    clearInterval(introInterval);
-    preloader.classList.add("done");
-    document.body.classList.add("loaded");
-    startHeroGreetingLoop();
-    startRoleLoop();
+function showWorkImmediately() {
+  document.querySelectorAll("#work .reveal").forEach((el) => {
+    el.classList.add("visible");
+  });
+
+  const target = document.getElementById("work");
+  if (target) {
+    const htmlEl = document.documentElement;
+    const prevBehavior = htmlEl.style.scrollBehavior;
+    htmlEl.style.scrollBehavior = "auto";
+    target.scrollIntoView({ behavior: "instant" });
+    requestAnimationFrame(() => {
+      htmlEl.style.scrollBehavior = prevBehavior;
+    });
   }
-}, 400);
+}
+
+function revealHero() {
+  if (preloader) {
+    preloader.classList.add("done");
+  }
+  document.body.classList.add("loaded");
+  startHeroGreetingLoop();
+  startRoleLoop();
+
+  if (returningToWork || window.location.hash === "#work") {
+    sessionStorage.removeItem("returnToWork");
+    showWorkImmediately();
+  }
+}
+
+// 1. Play greeting preloader only once per session; skip on return visits
+if (!preloader || seenPreloader || returningToWork) {
+  revealHero();
+} else {
+  sessionStorage.setItem("preloaderSeen", "1");
+  const introInterval = setInterval(() => {
+    index++;
+    if (index < preloaderCount) {
+      preloaderWord.textContent = greetings[index];
+    } else {
+      clearInterval(introInterval);
+      revealHero();
+    }
+  }, 400);
+}
+
+
 
 // 2. Continuous gentle fade loop on the hero greeting
 function startHeroGreetingLoop() {
