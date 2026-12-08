@@ -23,23 +23,38 @@ const heroRole = document.getElementById("hero-role");
 let index = 0;
 const preloaderCount = 5;
 const seenPreloader = sessionStorage.getItem("preloaderSeen") === "1";
-const returningToWork = sessionStorage.getItem("returnToWork") === "1";
+const returnedSection = sessionStorage.getItem("returnToSection");
+const hashSection = window.location.hash ? window.location.hash.slice(1) : "";
+const targetSectionId = returnedSection || hashSection;
 
-function showWorkImmediately() {
-  document.querySelectorAll("#work .reveal").forEach((el) => {
-    el.classList.add("visible");
+function jumpToSectionImmediately(sectionId) {
+  if (!sectionId) return;
+
+  const target = document.getElementById(sectionId);
+  if (!target) return;
+
+  // Reveal elements already at or before the destination so nothing stays invisible
+  document.querySelectorAll(".reveal").forEach((el) => {
+    if (el.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING || target.contains(el) || el.contains(target)) {
+      el.classList.add("visible");
+    }
   });
 
-  const target = document.getElementById("work");
-  if (target) {
-    const htmlEl = document.documentElement;
-    const prevBehavior = htmlEl.style.scrollBehavior;
-    htmlEl.style.scrollBehavior = "auto";
-    target.scrollIntoView({ behavior: "instant" });
-    requestAnimationFrame(() => {
-      htmlEl.style.scrollBehavior = prevBehavior;
+  if (sectionId === "work") {
+    document.querySelectorAll("#work .reveal").forEach((el) => {
+      el.classList.add("visible");
     });
   }
+
+  const htmlEl = document.documentElement;
+  const prevBehavior = htmlEl.style.scrollBehavior;
+  htmlEl.style.scrollBehavior = "auto";
+  target.scrollIntoView({ behavior: "instant" });
+
+  requestAnimationFrame(() => {
+    target.scrollIntoView({ behavior: "instant" });
+    htmlEl.style.scrollBehavior = prevBehavior;
+  });
 }
 
 function revealHero() {
@@ -50,14 +65,14 @@ function revealHero() {
   startHeroGreetingLoop();
   startRoleLoop();
 
-  if (returningToWork || window.location.hash === "#work") {
-    sessionStorage.removeItem("returnToWork");
-    showWorkImmediately();
+  if (targetSectionId) {
+    sessionStorage.removeItem("returnToSection");
+    jumpToSectionImmediately(targetSectionId);
   }
 }
 
-// 1. Play greeting preloader only once per session; skip on return visits
-if (!preloader || seenPreloader || returningToWork) {
+// 1. Play greeting preloader only once per session; skip when returning from a work page
+if (!preloader || seenPreloader || returnedSection) {
   revealHero();
 } else {
   sessionStorage.setItem("preloaderSeen", "1");
@@ -71,6 +86,7 @@ if (!preloader || seenPreloader || returningToWork) {
     }
   }, 400);
 }
+
 
 
 
