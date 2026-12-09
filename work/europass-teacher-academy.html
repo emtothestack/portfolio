@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Europass Teacher Academy Finland — Case Study · Emiliano Alatorre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;700&family=Geist:wght@400;500;600&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="case-study-page loaded">
+  <div class="page-shell">
+    <main>
+      <article class="case-study">
+        <div class="container">
+          <div class="case-study-inner">
+            <a class="back-link" href="../index.html#work" onclick="sessionStorage.setItem('returnToSection', 'work')">← Back to Selected Work</a>
+
+            <header class="case-header">
+              <span class="badge">Oct 2026</span>
+              <h1 class="case-title">Europass Teacher Academy Finland</h1>
+
+              <dl class="case-meta">
+                <div>
+                  <dt>Role</dt>
+                  <dd>Full-cycle design & build</dd>
+                </div>
+                <div>
+                  <dt>Platform &amp; Stack</dt>
+                  <dd>Webflow CMS · Brevo RSS</dd>
+                </div>
+                <div>
+                  <dt>Live Site</dt>
+                  <dd><a href="https://teachfinnishway.com" target="_blank" rel="noopener noreferrer">teachfinnishway.com ↗</a></dd>
+                </div>
+              </dl>
+            </header>
+
+            <section class="case-section">
+              <h2>Context and problem</h2>
+              <p>
+                Teach the Finnish Way is the independent brand of Europass Teacher Academy Finland Oy, a teacher training provider in Helsinki that welcomes educators for Erasmus+ courses.
+              </p>
+              <p>
+                The main design challenge was balancing two audiences and two business models on one platform: driving Erasmus+ course bookings directly to the parent Europass platform to maintain a strong partnership with headquarters, while converting independent inquiries for tailored study tours, school visits, and consultancy. At the same time, the founders wanted a calm, collective Nordic tone rather than a loud commercial sales pitch or a personality-driven site, and they needed a low-maintenance way to publish articles and newsletters without paying for expensive automation tools.
+              </p>
+            </section>
+
+            <section class="case-section">
+              <h2>Impact and outcomes</h2>
+              <p>
+                Launched and handed over a complete website across a two-month design and build phase and a follow-up expansion phase. Set up an automated CMS-to-RSS newsletter workflow in Brevo so new blog posts distribute automatically to subscribers with zero recurring SaaS overhead. Saved the client roughly 43 to 50 euros a month, or around 500 euros a year.
+              </p>
+              <p>
+                Early post launch tracking shows visitors are sticking around and exploring core pages rather than bouncing right away. From Oct 11 to Dec 9, 2026, the site recorded 90 users (86 new) and 163 sessions with a 72.39% engagement rate and 57s average session engagement.
+            </p>
+
+              <figure class="case-figure">
+                <img src="../images/tag4.png" alt="Google Analytics traffic acquisition report for Teach the Finnish Way">
+                <figcaption>Post-launch GA4 overview.</figcaption>
+              </figure>
+            </section>
+
+            <section class="case-section">
+              <h2>Main decisions</h2>
+
+              <div class="case-subsection">
+                <h3>Hero sections</h3>
+                <p>
+                  The hero sections are similar yet unique, giving the site a minimalistic and stylish look without feeling overly playful. One thing to look out for when designing is having some animations without overdoing them, since too much motion can make a website feel laggy, slow, or broken. For this design, I used a circular shape that could symbolize a kid's ball. It feels static at first, and when you scroll down, it moves and shrinks gradually into the next area, leading the viewer forward without suffocating them with motion. All heroes share the same style, while the ball sits in different positions with varied sizes and inverted colors so each page feels distinct yet tied together as one cohesive experience.
+                </p>
+
+                <figure class="case-figure">
+                  <div class="figure-placeholder">
+                    [video of heroes]
+                  </div>
+                  <figcaption>Hero section animation and layout variations.</figcaption>
+                </figure>
+              </div>
+
+              <div class="case-subsection">
+                <h3>Separating parent network bookings from independent services</h3>
+                <p>
+                  Rather than building a competing checkout flow, I structured the site architecture to clearly separate standard Erasmus+ courses from tailored programs. On the Teacher Academy page, course visitors are routed directly to the official Europass Helsinki booking page, reinforcing trust with headquarters while still showcasing signature courses, the historic Töölönlahti venue, and local partner hotels. Meanwhile, independent offerings such as study tours, school visits, training workshops, and consultancy each have dedicated pathways leading to a unified inquiry flow with tailored context fields (country, role, and institution).
+                </p>
+
+                <figure class="case-figure">
+                  <div class="figure-placeholder">
+                    [Teacher Academy and What We Offer screenshots]
+                  </div>
+                  <figcaption>Teacher Academy and What We Offer pathways.</figcaption>
+                </figure>
+              </div>
+
+              <div class="case-subsection">
+                <h3>Using clear information architecture</h3>
+                <p>
+                  The website is straightforward, with clear passages showing users where to go depending on what they are looking for. While the overall information architecture was my idea, it was shaped through the clients' perspective. The clients wrote some of the final copy.
+                </p>
+              </div>
+
+              <div class="case-subsection">
+                <h3>Appear and disappear nav bar</h3>
+                <p>
+                  The clients wanted to avoid cognitive overload so I implemented an appear and disappear nav bar that hides when you scroll down and returns immediately when you scroll up. This makes the page feel more spacious while reading, while keeping a pathway and remote guide ready the moment you scroll back up without taking up extra space. It is simple and straightforward, with five nav links alongside the home page logo.
+                </p>
+
+                <figure class="case-figure">
+                  <div class="figure-placeholder">
+                    [screenrecording]
+                  </div>
+                  <figcaption>Scroll-responsive navigation bar behavior.</figcaption>
+                </figure>
+              </div>
+
+              <div class="case-subsection">
+                <h3>Low-effort inquiry form</h3>
+                <p>
+                  The form was designed to feel easy and require minimal effort. It starts with, "Have a Question? What are you looking for? Select the option that best matches your interest."
+                </p>
+
+                <figure class="case-figure">
+                  <div class="figure-placeholder">
+                    [image]
+                  </div>
+                  <figcaption>Dynamic inquiry form topic selection.</figcaption>
+                </figure>
+
+                <p>
+                  This acts as a terminal to guide visitors into the topic they want to discuss while giving the client clear context on what each person is looking for. The form does not start with name or email fields because, from a survey and psychology standpoint, opening with personal details feels tedious and discourages completion. Starting with a simple question lets users answer with less friction and follow through, which is why name and contact information are placed at the end of the dynamic form.
+                </p>
+              </div>
+
+              <div class="case-subsection">
+                <h3>Photos and visual tone</h3>
+                <p>
+                  The photos were selected across specific iterations to match the copy, combining existing client photos with ones I took myself. Instead of generic stock photos or using a single founder, the site uses photos from the teachers in classroom activities, tours or in nature, keeping the focus on collective educational practice.
+                </p>
+
+                <figure class="case-figure">
+                  <div class="figure-placeholder">
+                    [Below are my photos.]
+                  </div>
+                  <figcaption>Photography from classroom activities, tours, and nature.</figcaption>
+                </figure>
+              </div>
+
+              <div class="case-subsection">
+                <h3>Building social proof, CMS, and low-maintenance content loops</h3>
+                <p>
+                  The website was built in Webflow so it could be handed over cleanly to clients without web development backgrounds, giving them an easy-to-use CMS to publish new blog posts independently and add reviews.
+                </p>
+                <p>
+                  Because educators rely heavily on peer trust before traveling abroad for training, I integrated participant testimonials into an interactive carousel backed by review schema markup for search visibility, alongside direct links to public Google reviews. For ongoing engagement, I organized both the Blog and Resources pages around the same six pedagogical pillars and connected the Webflow CMS to Brevo via RSS. Whenever the founders publish a reflection or local education update, the newsletter goes out automatically without manual formatting or paid middleware.
+                </p>
+
+            <figure class="case-figure no-border">
+                <img src="../images/Desktop.png" alt="Photo of newsletter on a phone">
+                <figcaption>Automatic newsletter.</figcaption>
+            </figure>
+            </section>
+
+            <section class="case-section">
+              <h2>How I validated and refined</h2>
+              <p>
+                The website went through multiple iterations with weekly client meetings from the initial discussion to the final touches, aligning on shared Trello milestones, conducting competitor and market research in the education sector, and refining copy.
+              </p>
+              <p>
+                We also shared prototypes and drafts with over 30 people across different demographics, including friends, family members, own network, the clients' contacts, staff, international teachers, and fellow participants in the Helsinki City program, to gather usability feedback and recommendations. Using their input, I refined navigation labels, simplified inquiry CTAs, and recorded a custom CMS walkthrough so the team could manage updates independently.
+              </p>
+            </section>
+
+            <nav class="case-bottom-nav" aria-label="Case study pagination">
+              <a class="btn secondary" href="../index.html#work" onclick="sessionStorage.setItem('returnToSection', 'work')">← All Selected Work</a>
+              <a class="btn" href="../index.html#contact" onclick="sessionStorage.setItem('returnToSection', 'contact')">Get in touch</a>
+            </nav>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <nav class="hero-nav on-pink" aria-label="Primary navigation">
+      <a href="../index.html#top" onclick="sessionStorage.setItem('returnToSection', 'top')">Home</a>
+      <a href="../index.html#work" onclick="sessionStorage.setItem('returnToSection', 'work')">Work</a>
+      <a href="../index.html#about" onclick="sessionStorage.setItem('returnToSection', 'about')">About</a>
+      <a href="../index.html#contact" onclick="sessionStorage.setItem('returnToSection', 'contact')">Contact</a>
+    </nav>
+  </div>
+
+  <footer id="footer">
+    <div class="container">
+      <p>Emiliano Lopez Alatorre · Helsinki</p>
+    </div>
+  </footer>
+</body>
+</html>
