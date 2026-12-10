@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Portfolio — Case Study · Emiliano Alatorre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;700&family=Geist:wght@400;500;600&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="case-study-page loaded">
+  <div class="page-shell">
+    <main>
+      <article class="case-study">
+        <div class="container">
+          <div class="case-study-inner">
+            <a class="back-link" href="../index.html#work" onclick="sessionStorage.setItem('returnToSection', 'work')">← Back to Selected Work</a>
+
+            <header class="case-header">
+              <span class="badge">Dec 2026</span>
+              <h1 class="case-title">Personal Portfolio</h1>
+
+              <dl class="case-meta">
+                <div>
+                  <dt>Role</dt>
+                  <dd>Design &amp; hand-coded build</dd>
+                </div>
+                <div>
+                  <dt>Stack</dt>
+                  <dd>Semantic HTML · CSS · Vanilla JS</dd>
+                </div>
+                <div>
+                  <dt>Status</dt>
+                  <dd>Live &amp; iterative (v5)</dd>
+                </div>
+              </dl>
+            </header>
+
+            <section class="case-section">
+              <h2>Context and problem</h2>
+              <p>
+                After building client sites in Webflow, I wanted my own portfolio to be fast, lightweight, and completely free of recurring platform subscriptions or heavy JavaScript frameworks. It needed to hold both client web design work and custom software builds without feeling like a rigid template.
+              </p>
+              <p>
+                The design challenge was balancing strong editorial personality with quick scannability—so recruiters and clients can grasp what I do in seconds, then dive into detailed, honest case studies without visual clutter.
+              </p>
+            </section>
+
+            <section class="case-section">
+              <h2>Main decisions</h2>
+
+              <div class="case-subsection">
+                <h3>Warm palette and intentional contrast</h3>
+                <p>
+                  Instead of harsh pure black on pure white, the site pairs deep charcoal ink (<code>#2F2D30</code>) with warm soft pink (<code>#FFE8F0</code>) and muted accents (rose, sage, and sky). Alternating full-bleed dark and light sections separates the introduction, selected work, and contact form without heavy borders or drop shadows.
+                </p>
+
+                <figure class="case-figure">
+                  <div class="figure-placeholder">
+                    [Screenshot or video of the hero section and section color transitions]
+                  </div>
+                  <figcaption>Hero section and alternating surface palette.</figcaption>
+                </figure>
+              </div>
+
+              <div class="case-subsection">
+                <h3>Editorial typography and dynamic hero</h3>
+                <p>
+                  Pairing <strong>Unbounded</strong> for expressive display headlines with <strong>Geist</strong> for readable body copy and <strong>Geist Mono</strong> for metadata gives the layout a clear hierarchy. In the hero, subtle rotating greeting and role accents introduce personality while keeping the core value proposition and CTAs stationary.
+                </p>
+              </div>
+
+              <div class="case-subsection">
+                <h3>Context-aware adaptive navigation</h3>
+                <p>
+                  On desktop, a fixed right-side rail tracks the active viewport surface and flips automatically between light and dark ink so links stay legible across section transitions, using bridge pseudo-elements to prevent hover deadspace. On smaller screens, it docks cleanly at the bottom for easy thumb reach.
+                </p>
+
+                <figure class="case-figure">
+                  <div class="figure-placeholder">
+                    [Screen recording of adaptive navigation across sections and mobile dock]
+                  </div>
+                  <figcaption>Context-aware navigation adapting to section contrast and viewport size.</figcaption>
+                </figure>
+              </div>
+
+              <div class="case-subsection">
+                <h3>Zero-dependency modular architecture</h3>
+                <p>
+                  Built with plain semantic HTML, one shared stylesheet, and minimal vanilla JavaScript—no build tools, bundlers, or external UI libraries. Case studies share a reusable grid, hairline divider, and figure system, keeping page loads near-instant and updates straightforward in Git.
+                </p>
+              </div>
+            </section>
+
+            <section class="case-section">
+              <h2>How I refined it</h2>
+              <p>
+                Across five Git iterations, I stripped back unnecessary motion, replaced transform-based hover shifts with padding transitions so navigation hitboxes never bounce, and respected <code>prefers-reduced-motion</code> for accessibility. Each new case study pushed the shared CSS system to stay modular rather than adding one-off overrides.
+              </p>
+            </section>
+
+            <nav class="case-bottom-nav" aria-label="Case study pagination">
+              <a class="btn secondary" href="../index.html#work" onclick="sessionStorage.setItem('returnToSection', 'work')">← All Selected Work</a>
+              <a class="btn" href="../index.html#contact" onclick="sessionStorage.setItem('returnToSection', 'contact')">Get in touch</a>
+            </nav>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <nav class="hero-nav on-pink" aria-label="Primary navigation">
+      <a href="../index.html#top" onclick="sessionStorage.setItem('returnToSection', 'top')">Home</a>
+      <a href="../index.html#work" onclick="sessionStorage.setItem('returnToSection', 'work')">Work</a>
+      <a href="../index.html#about" onclick="sessionStorage.setItem('returnToSection', 'about')">About</a>
+      <a href="../index.html#contact" onclick="sessionStorage.setItem('returnToSection', 'contact')">Contact</a>
+    </nav>
+  </div>
+
+  <footer id="footer">
+    <div class="container">
+      <p>Emiliano Lopez Alatorre · Helsinki</p>
+    </div>
+  </footer>
+</body>
+</html>

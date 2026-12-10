@@ -617,6 +617,18 @@ body.case-study-page {
   border-radius: 0;
 }
 
+.media-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  align-items: center;
+}
+
+.media-pair.desktop-mobile {
+  grid-template-columns: 3.65fr 1fr;
+}
+
+
 
 .figure-placeholder {
   display: grid;
@@ -666,7 +678,23 @@ body.case-study-page #footer {
   .case-meta {
     grid-template-columns: 1fr;
   }
+
+  .media-pair,
+  .media-pair.desktop-mobile {
+    grid-template-columns: 1fr;
+  }
+
+  .case-figure .phone-shot {
+    max-width: 220px;
+    margin-inline: auto;
+  }
+
+  .case-figure .phone-shot.padded {
+    max-width: 340px;
+  }
 }
+
+
 
 
 /* Tablets, small laptops & mobile viewports: bottom dock nav */
