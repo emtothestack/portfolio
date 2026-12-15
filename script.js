@@ -72,9 +72,10 @@ function revealHero() {
 }
 
 // 1. Play greeting preloader only once per session; skip when returning from a work page
-if (!preloader || seenPreloader || returnedSection) {
+if (!preloader || seenPreloader || returnedSection || hashSection) {
   revealHero();
-} else {
+}
+else {
   sessionStorage.setItem("preloaderSeen", "1");
   const introInterval = setInterval(() => {
     index++;
