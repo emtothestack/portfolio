@@ -19,7 +19,7 @@
           <span class="badge">2026</span>
           <h1 class="case-title">Client Onboarding Reminder Tool (Data Chaser)</h1>
           <p class="case-lead">
-            A lightweight, self-hosted tool that automates deliverable follow-ups without client logins or recurring SaaS costs.
+            A lightweight prototype that chases missing deliverables with automatic reminders, without asking anyone to create an account.
           </p>
 
           <dl class="case-meta">
@@ -29,11 +29,11 @@
             </div>
             <div>
               <dt>Platform &amp; Stack</dt>
-              <dd>Python &middot; Flask &middot; SQLite</dd>
+              <dd>Python &middot; Flask &middot; SQLite &middot; Brevo (email)</dd>
             </div>
             <div>
               <dt>Status</dt>
-              <dd>Internal workflow tool</dd>
+              <dd>Working prototype, runs on my own computer</dd>
             </div>
           </dl>
         </header>
@@ -47,54 +47,75 @@
             The same bottleneck shows up across many industries whenever work waits on other people. In web design, launches stall while waiting for brand books, logos, copy, testimonials, and DNS access. In accounting, teams chase receipts, invoices, and missing records before deadlines. In marketing, campaigns wait on partner assets and copy sign-offs, while in events and catering, coordinators confirm headcounts, dietary needs, and vendor specs before dates lock in.
           </p>
           <p>
-            Existing client portals and automation suites either add monthly SaaS fees or force busy contributors to create accounts and learn another dashboard just to send a file. I built Data Chaser locally so chasing inputs does not add friction for them or subscription overhead for me.
+            Existing client portals and automation suites either add monthly SaaS fees or force busy contributors to create accounts and learn another dashboard just to send a file. Products like Content Snare and Smartsheet already solve parts of this, so I built a first version to learn how the problem works from the inside, and to see whether chasing inputs could add no friction for contributors and no subscription overhead for me.
           </p>
         </section>
 
         <section class="case-section">
-          <h2>Impact and outcomes</h2>
+          <h2>What it does today</h2>
           <p>
-            It replaces manual follow-up emails with a repeatable workflow where every requested item has an owner, a due date, and automatic reminders while keeping contributors out of external portals.
+            A coordinator creates a request for one person: a list of items, each with a unit, and a deadline. That person gets a private link to their own page, where they enter the figures, save part of their answers, and come back later. A reminder script emails anyone with items still open, then stops when nothing is pending. Every change is recorded, so there is a history of who entered what and when.
           </p>
 
           <figure class="case-figure">
-            <div class="figure-placeholder">Screenshot of coordinator dashboard showing project deliverables and statuses</div>
-            <figcaption>Coordinator dashboard tracking deliverable statuses and deadlines.</figcaption>
+            <div class="figure-placeholder">Screenshot of the request page with progress bar and item statuses</div>
+            <figcaption>Request page: one private link per person, with progress and a status for each item.</figcaption>
           </figure>
+        </section>
+
+        <section class="case-section">
+          <h2>What it does not do yet</h2>
+          <p>
+            Data Chaser is a prototype for one coordinator, which is me. I create requests by editing a file and run the reminder script by hand, and I read the status through database views, not a dashboard. It isn't hosted online, and it isn't ready for several people to use at once. The next steps are below.
+          </p>
         </section>
 
         <section class="case-section">
           <h2>Main decisions</h2>
 
           <div class="case-subsection">
-            <h3>Tokenized submission links instead of client logins</h3>
+            <h3>Private links instead of logins</h3>
             <p>
-              Asking a client, supplier, or vendor to register an account just to submit an item causes drop-off. Each request generates a unique, tokenized link that opens straight to the specific item needed so recipients can submit it in one step.
+              Asking a client, supplier, or vendor to register an account just to submit an item causes drop-off. Each request has its own unguessable link that opens straight to the items that person owes. The link works until a week after the deadline.
+            </p>
+          </div>
+
+          <div class="case-subsection">
+            <h3>One page per person, not one link per item</h3>
+            <p>
+              My first version gave every item its own link. Fifteen links for one person turned out to be its own kind of chasing, so I moved to a single page per person with a progress bar.
+            </p>
+          </div>
+
+          <div class="case-subsection">
+            <h3>Notes instead of forced answers</h3>
+            <p>
+              People often can't provide a figure yet. A note box lets them say why, and emptying a field sends the item back to pending, so a mistake is never permanent. The coordinator can tell the difference between someone who is silent and someone who is blocked.
+            </p>
+          </div>
+
+          <div class="case-subsection">
+            <h3>Staged reminders with a log</h3>
+            <p>
+              Reminders go out a week before the deadline, three days before, on the due date (with the coordinator copied), and three days after, with a firmer tone each time. A log prevents duplicates, so running the script twice never sends twice.
             </p>
             <figure class="case-figure">
-              <div class="figure-placeholder">Screenshot of tokenized client submission page</div>
-              <figcaption>Frictionless tokenized submission view for clients and vendors.</figcaption>
+              <div class="figure-placeholder">Screenshot of the reminder email</div>
+              <figcaption>Reminder email, designed to match the request page.</figcaption>
             </figure>
           </div>
 
           <div class="case-subsection">
-            <h3>Three-stage automated reminder cadence</h3>
+            <h3>An audit trail</h3>
             <p>
-              Instead of relying on memory or calendar alerts, the tool schedules automatic email reminders three days before the due date, on the due date, and three days after if an item is still pending, then stops as soon as it is submitted.
+              Every change to a value or note is kept, with the old and new value and the time. In sustainability reporting, assurance providers ask where a number came from, so I wanted that from the start.
             </p>
           </div>
 
           <div class="case-subsection">
-            <h3>Single-screen coordinator overview</h3>
+            <h3>A small stack I can fully explain</h3>
             <p>
-              All active projects, requested items, assigned contacts, and submission states live in one SQLite-backed Flask view so I can spot pending, overdue, or completed items without digging through email threads.
-            </p>
-          </div>
-
-          <div class="case-subsection">
-            <h3>Zero-overhead local architecture</h3>
-            <p>
-              Python, Flask, and SQLite keep the stack simple, transparent, and free of recurring middleware or subscription costs while remaining easy to adapt to new project templates.
+              Python, Flask, and SQLite keep it simple and transparent. Emails go out through Brevo from my own authenticated domain, which gives reminders the best chance of reaching the inbox.
             </p>
           </div>
         </section>
@@ -102,7 +123,14 @@
         <section class="case-section">
           <h2>How I validated and refined</h2>
           <p>
-            I modeled the deliverables around recurring bottlenecks from my thesis research and freelance web design onboarding, then tested the full flow from project creation to tokenized submission to trim extra form fields and keep reminders helpful rather than noisy.
+            I modeled the deliverables around recurring bottlenecks from my thesis research and freelance web design onboarding, then tested the full flow myself with test requests, from creation to submission to reminder emails. Testing led to several changes: moving from one link per item to one page per person, adding the note box, keeping a history of edits, and redesigning the page and email together so they feel like one tool. I haven't tested it with real users yet.
+          </p>
+        </section>
+
+        <section class="case-section">
+          <h2>What comes next</h2>
+          <p>
+            First, a final submit button, so people who have nothing to enter for some items aren't chased about them. Then an invitation email, time zone handling, and hosting online. After that, a small coordinator dashboard with manager logins, so a few real people can try it and tell me what's wrong.
           </p>
         </section>
 
