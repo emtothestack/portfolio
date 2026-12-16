@@ -19,7 +19,7 @@
           <span class="badge">2026</span>
           <h1 class="case-title">Client Onboarding Reminder Tool (Data Chaser)</h1>
           <p class="case-lead">
-            A lightweight prototype that chases missing deliverables with automatic reminders, without asking anyone to create an account.
+            A lightweight, self-hosted tool that automates deliverable follow-ups without client logins or recurring SaaS costs.
           </p>
 
           <dl class="case-meta">
@@ -29,11 +29,11 @@
             </div>
             <div>
               <dt>Platform &amp; Stack</dt>
-              <dd>Python &middot; Flask &middot; SQLite &middot; Brevo (email)</dd>
+              <dd>Python &middot; Flask &middot; SQLite &middot; Brevo</dd>
             </div>
             <div>
               <dt>Status</dt>
-              <dd>Working prototype, runs on my own computer</dd>
+              <dd>Internal workflow tool</dd>
             </div>
           </dl>
         </header>
@@ -57,16 +57,19 @@
             A coordinator creates a request for one person: a list of items, each with a unit, and a deadline. That person gets a private link to their own page, where they enter the figures, save part of their answers, and come back later. A reminder script emails anyone with items still open, then stops when nothing is pending. Every change is recorded, so there is a history of who entered what and when.
           </p>
 
-          <figure class="case-figure">
-            <div class="figure-placeholder">Screenshot of the request page with progress bar and item statuses</div>
-            <figcaption>Request page: one private link per person, with progress and a status for each item.</figcaption>
-          </figure>
+          <figure class="case-figure no-border">
+              <video autoplay loop muted playsinline preload="metadata" poster="../images/data-chaser10.webp">
+                  <source src="../images/data-chaser.mp4" type="video/mp4">
+              </video>
+          <figcaption>Screenreording of the request page with progress bar and item statuses</figcaption>
+        </figure>
         </section>
+
 
         <section class="case-section">
           <h2>What it does not do yet</h2>
           <p>
-            Data Chaser is a prototype for one coordinator, which is me. I create requests by editing a file and run the reminder script by hand, and I read the status through database views, not a dashboard. It isn't hosted online, and it isn't ready for several people to use at once. The next steps are below.
+            Data Chaser is a prototype for one coordinator, which is me. I create requests by editing a file and run the reminder script by hand, and I read the status through database views, not a dashboard. It isn't ready for several people to use at once. The next steps are below.
           </p>
         </section>
 
@@ -81,13 +84,6 @@
           </div>
 
           <div class="case-subsection">
-            <h3>One page per person, not one link per item</h3>
-            <p>
-              My first version gave every item its own link. Fifteen links for one person turned out to be its own kind of chasing, so I moved to a single page per person with a progress bar.
-            </p>
-          </div>
-
-          <div class="case-subsection">
             <h3>Notes instead of forced answers</h3>
             <p>
               People often can't provide a figure yet. A note box lets them say why, and emptying a field sends the item back to pending, so a mistake is never permanent. The coordinator can tell the difference between someone who is silent and someone who is blocked.
@@ -97,12 +93,12 @@
           <div class="case-subsection">
             <h3>Staged reminders with a log</h3>
             <p>
-              Reminders go out a week before the deadline, three days before, on the due date (with the coordinator copied), and three days after, with a firmer tone each time. A log prevents duplicates, so running the script twice never sends twice.
+              Reminders go out a week before the deadline, three days before, on the due date (with the coordinator copied), and three days after. A log prevents duplicates, so running the script twice never sends twice.
             </p>
-            <figure class="case-figure">
-              <div class="figure-placeholder">Screenshot of the reminder email</div>
-              <figcaption>Reminder email, designed to match the request page.</figcaption>
-            </figure>
+           <figure class="case-figure no-border">
+            <img src="../images/data-chaser7.webp" alt="Screenshot of email">
+            <figcaption>Screenshot of mobile email.</figcaption>
+          </figure>
           </div>
 
           <div class="case-subsection">
@@ -130,7 +126,7 @@
         <section class="case-section">
           <h2>What comes next</h2>
           <p>
-            First, a final submit button, so people who have nothing to enter for some items aren't chased about them. Then an invitation email, time zone handling, and hosting online. After that, a small coordinator dashboard with manager logins, so a few real people can try it and tell me what's wrong.
+            First, a small coordinator dashboard with manager logins, so a few real people can try it and tell me what's wrong.
           </p>
         </section>
 
