@@ -25,6 +25,7 @@ body {
   font-size: 1.0625rem;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 .page-shell {
@@ -128,7 +129,7 @@ h2 {
 .hero-nav {
   --nav-gap: 1rem;
   position: fixed;
-  top: 55%;
+  top: 50%;
   left: calc(50vw + 28.5rem);
   transform: translateY(-50%);
   display: flex;
@@ -458,7 +459,7 @@ body.case-study-page .hero-nav a {
 
 /* 4. About & Contact on dark ink ground */
 #about {
-  padding: 5rem 0 2.5rem;
+  padding: 5rem 0 5rem;
 }
 
 .about-copy {
@@ -476,12 +477,33 @@ body.case-study-page .hero-nav a {
   display: block;
   width: 100%;
   max-width: 420px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 20%;
   height: auto;
-  border: 1px solid rgba(255, 232, 240, 0.22);
+  border: none;
   border-radius: 0.75rem;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.35s ease;
+  box-shadow: none;
 }
+
+.about-aside {
+  display: block;
+  margin-top: 0.25rem;
+  font-family: "Geist", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: rgba(255, 232, 240, 0.72);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+
+
+.about-aside.is-swapping {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+
 
 #contact {
   padding: 2.5rem 0 5.5rem;
@@ -538,26 +560,30 @@ form button {
   margin-top: 0.25rem;
 }
 
-/* 5. Full-bleed pink Footer */
+/* 5. Full-bleed pink Footer (matched to case study rhythm) */
 #footer.footer-band {
   width: 100%;
-  min-height: 56vh;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   background: var(--pink);
   color: var(--ink);
-  padding: clamp(4rem, 9vw, 7rem) 0 3rem;
+  padding: 2rem 0 3rem;
 }
 
 #footer.footer-band > .container {
   flex: 1;
   display: flex;
   flex-direction: column;
+  max-width: 1120px;
 }
 
 .footer-cta {
+  max-width: 836px;
+  width: 100%;
   margin-bottom: 1.25rem;
-  transform: translateY(-4rem);
+  padding-top: 2rem;
+  border-top: 1px solid rgba(47, 45, 48, 0.25);
 }
 
 #footer .footer-prompt {
@@ -589,11 +615,12 @@ form button {
 }
 
 .footer-actions {
+  max-width: 836px;
+  width: 100%;
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
   padding-bottom: 2rem;
-  transform: translateY(-4rem);
 }
 
 #footer .footer-action {
@@ -623,6 +650,8 @@ form button {
 }
 
 .footer-meta {
+  max-width: 836px;
+  width: 100%;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -958,6 +987,11 @@ body.case-study-page #footer .footer-meta {
     border-left: none;
     border-top: 1px solid rgba(255, 232, 240, 0.24);
     z-index: 30;
+    transition: none;
+  }
+
+  .hero-nav a {
+    transition: none;
   }
 
   .hero-nav.on-pink {
@@ -984,11 +1018,7 @@ body.case-study-page #footer .footer-meta {
 
   #footer.footer-band {
     min-height: auto;
-    padding: 3.5rem 0 6.5rem;
-  }
-
-  body.case-study-page .case-study {
-    padding-bottom: 3rem;
+    padding: 2rem 0 6.5rem;
   }
 
   body.case-study-page #footer.footer-band {
@@ -999,7 +1029,7 @@ body.case-study-page #footer .footer-meta {
   body.case-study-page #footer .footer-meta {
     margin-top: 2.25rem;
   }
-  
+
   .footer-cta,
   .footer-actions {
     transform: none;
@@ -1018,7 +1048,7 @@ body.case-study-page #footer .footer-meta {
 @media (max-width: 900px) {
   #footer.footer-band {
     min-height: auto;
-    padding: 3.5rem 0 6.5rem;
+    padding: 2rem 0 6.5rem;
   }
 
   body.case-study-page #footer.footer-band {
@@ -1067,7 +1097,7 @@ body.case-study-page #footer .footer-meta {
   }
 
   #about {
-    padding: 3.5rem 0 1.75rem;
+    padding: 3.5rem 0 4.5rem;
   }
 
   #contact {
@@ -1093,9 +1123,10 @@ body.case-study-page #footer .footer-meta {
   }
 
   .footer-actions {
-    flex-direction: column;
-    align-items: flex-start;
-    padding-bottom: 0;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    padding-bottom: 1.5rem;
   }
 }
 
@@ -1178,11 +1209,7 @@ body.case-study-page #footer .footer-meta {
     color: var(--pink);
   }
 
-  .about-media img:hover {
-    transform: translateY(-3px) scale(1.015);
-    border-color: rgba(255, 232, 240, 0.45);
-    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.32);
-  }
+
 
   .back-link:hover {
     color: var(--rose);

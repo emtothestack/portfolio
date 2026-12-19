@@ -2,10 +2,10 @@ const greetings = [
   "Hello!",
   "Hola!",
   "Moi!",
-  "Oi!",
+  "Bonjour!",
   "Hej!",
   "Ciao!",
-  "Bonjour!",
+  "Oi!",
 ];
 
 const roles = [
@@ -202,6 +202,10 @@ function isPointInRect(y, rect) {
   return rect && y >= rect.top && y <= rect.bottom;
 }
 
+function overlapsRect(navRect, rect, leadPx = 0) {
+  return rect && navRect.bottom + leadPx >= rect.top && navRect.top <= rect.bottom;
+}
+
 function updateNavOnScroll() {
   const triggerY = window.innerHeight * 0.50;
   const atBottom =
@@ -219,14 +223,18 @@ function updateNavOnScroll() {
 
   if (heroNav) {
     const navRect = heroNav.getBoundingClientRect();
-    const navCenterY = navRect.top + navRect.height / 2;
-    const overPink =
-      isPointInRect(navCenterY, workSec?.getBoundingClientRect()) ||
-      isPointInRect(navCenterY, footerSec?.getBoundingClientRect());
+    const isDockedBottom = window.matchMedia("(max-width: 1200px)").matches;
+    const workRect = workSec?.getBoundingClientRect();
+    const footerRect = footerSec?.getBoundingClientRect();
+
+    const overPink = isDockedBottom
+      ? overlapsRect(navRect, workRect, 24) || overlapsRect(navRect, footerRect, 24)
+      : isPointInRect(navRect.top + navRect.height / 2, workRect) ||
+        isPointInRect(navRect.top + navRect.height / 2, footerRect);
+
     heroNav.classList.toggle("on-pink", overPink);
   }
 }
-
 
 window.addEventListener("scroll", updateNavOnScroll, { passive: true });
 window.addEventListener("resize", updateNavOnScroll, { passive: true });
@@ -274,3 +282,72 @@ bindCopyPill(
 );
 
 bindCopyPill("copy-phone-btn", (btn) => btn.dataset.phone);
+
+// 5b. About section rotating aside line
+const aboutLines = [
+  "Outside of work, I love palying sports.",
+  "Outside of work, I love being creative.",
+  "Outside of work, I love food.",
+  "Outside of work, I love traveling.",
+  "And learning about new cultures.",
+  "Btw that´s my cool dog Ulpu!"
+];
+
+const aboutLineEl = document.getElementById("about-rotating-line");
+if (aboutLineEl && !prefersReducedMotion) {
+  let aboutLineIndex = 0;
+  setInterval(() => {
+    aboutLineEl.classList.add("is-swapping");
+    setTimeout(() => {
+      aboutLineIndex = (aboutLineIndex + 1) % aboutLines.length;
+      aboutLineEl.textContent = aboutLines[aboutLineIndex];
+      aboutLineEl.classList.remove("is-swapping");
+    }, 200);
+  }, 2800);
+}
+
+// 6. About gallery photo cycle with hover & keyboard focus freeze
+const aboutGallery = document.getElementById("about-gallery");
+const aboutPhoto = document.getElementById("about-photo");
+const aboutPhotos = [
+  { src: "images/emi.webp", alt: "Me standing in front of colored ribbons at a museum" },
+  { src: "images/emi8.webp", alt: "Me sculpting a clay vessel at a studio table" },
+  { src: "images/emi2.webp", alt: "Me smiling outdoors with coffee on a sunny day in Helsinki" },
+  { src: "images/emi5.webp", alt: "My partner and I outdoors in sunlight" },
+  { src: "images/emi6.webp", alt: "Me holding Ulpu in a wooded park" },
+  { src: "images/emi4.webp", alt: "Me laying in the beach" },
+  { src: "images/emi1.webp", alt: "Mirror selfie of Emiliano Alatorre with glasses and an indoor plant" },
+  { src: "images/emi7.webp", alt: "Me sculpting another clay vessel at a studio table" },
+];
+
+if (aboutGallery && aboutPhoto && !prefersReducedMotion && aboutPhotos.length > 1) {
+  let i = 0;
+  let pausedByFocus = false;
+  let timer = setInterval(nextPhoto, 2600);
+
+  function nextPhoto() {
+    i = (i + 1) % aboutPhotos.length;
+    aboutPhoto.src = aboutPhotos[i].src;
+    aboutPhoto.alt = aboutPhotos[i].alt;
+  }
+
+  function startTimer() {
+    clearInterval(timer);
+    timer = setInterval(nextPhoto, 2600);
+  }
+
+  aboutGallery.addEventListener("pointerenter", () => clearInterval(timer));
+  aboutGallery.addEventListener("pointerleave", () => {
+    if (!pausedByFocus) startTimer();
+  });
+
+  aboutGallery.addEventListener("focusin", () => {
+    pausedByFocus = true;
+    clearInterval(timer);
+  });
+
+  aboutGallery.addEventListener("focusout", () => {
+    pausedByFocus = false;
+    startTimer();
+  });
+}
