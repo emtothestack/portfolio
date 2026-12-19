@@ -138,16 +138,11 @@
               <p>
                 Before designing, I benchmarked competing hotels and event venues to compare their pricing presentation and booking flows, and sketched out user flows to map how different guests would move through the site.
                 Once I had early drafts, I tested them directly with friends and family across different age groups to gather feedback on headline clarity and watch where they hesitated or got confused while keeping a constant feedback loop with users until launch.
-            <p>
+              </p>
+              <p>
                 This was one of my first solo end-to-end projects, and because of budget, time constraints and building in two languages (Spanish as the main language and English) I used AI to help with the copy and translation rather than writing and translating everything from the beginning, which in retrospect, I feel it would have been better if done with out AI. 
             </p>
-            </p>
             </section>
-
-            <nav class="case-bottom-nav" aria-label="Case study pagination">
-              <a class="btn secondary" href="../index.html#work" onclick="sessionStorage.setItem('returnToSection', 'work')">← All Selected Work</a>
-              <a class="btn" href="../index.html#contact" onclick="sessionStorage.setItem('returnToSection', 'contact')">Get in touch</a>
-            </nav>
           </div>
         </div>
       </article>
@@ -156,15 +151,48 @@
     <nav class="hero-nav on-pink" aria-label="Primary navigation">
       <a href="../index.html#top" onclick="sessionStorage.setItem('returnToSection', 'top')">Home</a>
       <a href="../index.html#work" onclick="sessionStorage.setItem('returnToSection', 'work')">Work</a>
-      <a href="../index.html#about" onclick="sessionStorage.setItem('returnToSection', 'about')">About</a>
-      <a href="../index.html#contact" onclick="sessionStorage.setItem('returnToSection', 'contact')">Contact</a>
+      <a href="#footer">Contact</a>
     </nav>
   </div>
 
-  <footer id="footer">
+  <footer id="footer" class="footer-band">
     <div class="container">
-      <p>Emiliano Lopez Alatorre · Helsinki</p>
+      <div class="footer-cta">
+        <h2 id="footer-rotating-phrase" class="footer-prompt">Building<br>something?</h2>
+        <p class="footer-sub">Reach out</p>
+      </div>
+
+      <div class="footer-actions" aria-label="Direct contact links">
+        <button
+          id="copy-email-btn"
+          class="footer-action"
+          type="button"
+          data-user="hello"
+          data-domain="emilianoalatorre.com"
+          aria-label="Copy email address"
+        ></button>
+        <button
+          id="copy-phone-btn"
+          class="footer-action"
+          type="button"
+          data-phone="+358 45 273 9115"
+          aria-label="Copy phone number"
+        >+358 45 273 9115</button>
+        <a
+          class="footer-action"
+          href="https://www.linkedin.com/in/emilianoalatorre/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >LinkedIn ↗</a>
+      </div>
+
+      <div class="footer-meta">
+        <p>Emiliano Alatorre · Helsinki</p>
+        <p class="footer-note">Static site · No cookies or trackers</p>
+      </div>
     </div>
   </footer>
+
+  <script src="../script.js"></script>
 </body>
 </html>

@@ -90,11 +90,6 @@
                 Across five Git iterations, I stripped back unnecessary motion, replaced transform-based hover shifts with padding transitions so navigation hitboxes never bounce, and respected <code>prefers-reduced-motion</code> for accessibility. Each new case study pushed the shared CSS system to stay modular rather than adding one-off overrides.
               </p>
             </section>
-
-            <nav class="case-bottom-nav" aria-label="Case study pagination">
-              <a class="btn secondary" href="../index.html#work" onclick="sessionStorage.setItem('returnToSection', 'work')">← All Selected Work</a>
-              <a class="btn" href="../index.html#contact" onclick="sessionStorage.setItem('returnToSection', 'contact')">Get in touch</a>
-            </nav>
           </div>
         </div>
       </article>
@@ -103,15 +98,48 @@
     <nav class="hero-nav on-pink" aria-label="Primary navigation">
       <a href="../index.html#top" onclick="sessionStorage.setItem('returnToSection', 'top')">Home</a>
       <a href="../index.html#work" onclick="sessionStorage.setItem('returnToSection', 'work')">Work</a>
-      <a href="../index.html#about" onclick="sessionStorage.setItem('returnToSection', 'about')">About</a>
-      <a href="../index.html#contact" onclick="sessionStorage.setItem('returnToSection', 'contact')">Contact</a>
+      <a href="#footer">Contact</a>
     </nav>
   </div>
 
-  <footer id="footer">
+  <footer id="footer" class="footer-band">
     <div class="container">
-      <p>Emiliano Lopez Alatorre · Helsinki</p>
+      <div class="footer-cta">
+        <h2 id="footer-rotating-phrase" class="footer-prompt">Building<br>something?</h2>
+        <p class="footer-sub">Reach out</p>
+      </div>
+
+      <div class="footer-actions" aria-label="Direct contact links">
+        <button
+          id="copy-email-btn"
+          class="footer-action"
+          type="button"
+          data-user="hello"
+          data-domain="emilianoalatorre.com"
+          aria-label="Copy email address"
+        ></button>
+        <button
+          id="copy-phone-btn"
+          class="footer-action"
+          type="button"
+          data-phone="+358 45 273 9115"
+          aria-label="Copy phone number"
+        >+358 45 273 9115</button>
+        <a
+          class="footer-action"
+          href="https://www.linkedin.com/in/emilianoalatorre/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >LinkedIn ↗</a>
+      </div>
+
+      <div class="footer-meta">
+        <p>Emiliano Alatorre · Helsinki</p>
+        <p class="footer-note">Static site · No cookies or trackers</p>
+      </div>
     </div>
   </footer>
+
+  <script src="../script.js"></script>
 </body>
 </html>

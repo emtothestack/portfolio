@@ -9,145 +9,175 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;700&family=Geist:wght@400;500;600&family=Syne:wght@700;800&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
 </head>
-<body class="case-study-page">
-  <main class="case-study">
-    <div class="container">
-      <article class="case-study-inner">
-        <a class="back-link" href="../index.html#work">&larr; Back to Selected Work</a>
+<body class="case-study-page loaded">
+  <div class="page-shell">
+    <main class="case-study">
+      <div class="container">
+        <article class="case-study-inner">
+          <a class="back-link" href="../index.html#work" onclick="sessionStorage.setItem('returnToSection', 'work')">&larr; Back to Selected Work</a>
 
-        <header class="case-header">
-          <span class="badge">2026</span>
-          <h1 class="case-title">Client Onboarding Reminder Tool (Data Chaser)</h1>
-          <p class="case-lead">
-            A lightweight, self-hosted tool that automates deliverable follow-ups without client logins or recurring SaaS costs.
-          </p>
+          <header class="case-header">
+            <span class="badge">2026</span>
+            <h1 class="case-title">Client Onboarding Reminder Tool (Data Chaser)</h1>
+            <p class="case-lead">
+              A lightweight, self-hosted tool that automates deliverable follow-ups without client logins or recurring SaaS costs.
+            </p>
 
-          <dl class="case-meta">
-            <div>
-              <dt>Role</dt>
-              <dd>Design &amp; full-stack build</dd>
-            </div>
-            <div>
-              <dt>Platform &amp; Stack</dt>
-              <dd>Python &middot; Flask &middot; SQLite &middot; Brevo</dd>
-            </div>
-            <div>
-              <dt>Status</dt>
-              <dd>Internal workflow tool</dd>
-            </div>
-          </dl>
-        </header>
+            <dl class="case-meta">
+              <div>
+                <dt>Role</dt>
+                <dd>Design &amp; full-stack build</dd>
+              </div>
+              <div>
+                <dt>Platform &amp; Stack</dt>
+                <dd>Python &middot; Flask &middot; SQLite &middot; Brevo</dd>
+              </div>
+              <div>
+                <dt>Status</dt>
+                <dd>Internal workflow tool</dd>
+              </div>
+            </dl>
+          </header>
 
-        <section class="case-section">
-          <h2>Context and problem</h2>
-          <p>
-            I got the idea for Data Chaser while writing <a class="stealth-link" href="https://helda.helsinki.fi/items/8c78a056-f6b4-4b2c-b216-aaebe09cca1e" target="_blank" rel="noopener noreferrer">my Master's thesis</a> on sustainability reporting. A major bottleneck for sustainability specialists is gathering data and evidence from suppliers, colleagues, and different departments, usually tracked by hand in spreadsheets and follow-up emails. Tools like Google Forms and Typeform collect answers, yet they lack built-in automated reminders tied to missing items and deadlines.
-          </p>
-          <p>
-            The same bottleneck shows up across many industries whenever work waits on other people. In web design, launches stall while waiting for brand books, logos, copy, testimonials, and DNS access. In accounting, teams chase receipts, invoices, and missing records before deadlines. In marketing, campaigns wait on partner assets and copy sign-offs, while in events and catering, coordinators confirm headcounts, dietary needs, and vendor specs before dates lock in.
-          </p>
-          <p>
-            Existing client portals and automation suites either add monthly SaaS fees or force busy contributors to create accounts and learn another dashboard just to send a file. Products like Content Snare and Smartsheet already solve parts of this, so I built a first version to learn how the problem works from the inside, and to see whether chasing inputs could add no friction for contributors and no subscription overhead for me.
-          </p>
-        </section>
+          <section class="case-section">
+            <h2>Context and problem</h2>
+            <p>
+              I got the idea for Data Chaser while writing <a class="stealth-link" href="https://helda.helsinki.fi/items/8c78a056-f6b4-4b2c-b216-aaebe09cca1e" target="_blank" rel="noopener noreferrer">my Master's thesis</a> on sustainability reporting. A major bottleneck for sustainability specialists is gathering data and evidence from suppliers, colleagues, and different departments, usually tracked by hand in spreadsheets and follow-up emails. Tools like Google Forms and Typeform collect answers, yet they lack built-in automated reminders tied to missing items and deadlines.
+            </p>
+            <p>
+              The same bottleneck shows up across many industries whenever work waits on other people. In web design, launches stall while waiting for brand books, logos, copy, testimonials, and DNS access. In accounting, teams chase receipts, invoices, and missing records before deadlines. In marketing, campaigns wait on partner assets and copy sign-offs, while in events and catering, coordinators confirm headcounts, dietary needs, and vendor specs before dates lock in.
+            </p>
+            <p>
+              Existing client portals and automation suites either add monthly SaaS fees or force busy contributors to create accounts and learn another dashboard just to send a file. Products like Content Snare and Smartsheet already solve parts of this, so I built a first version to learn how the problem works from the inside, and to see whether chasing inputs could add no friction for contributors and no subscription overhead for me.
+            </p>
+          </section>
 
-        <section class="case-section">
-          <h2>What it does today</h2>
-          <p>
-            A coordinator creates a request for one person: a list of items, each with a unit, and a deadline. That person gets a private link to their own page, where they enter the figures, save part of their answers, and come back later. A reminder script emails anyone with items still open, then stops when nothing is pending. Every change is recorded, so there is a history of who entered what and when.
-          </p>
+          <section class="case-section">
+            <h2>What it does today</h2>
+            <p>
+              A coordinator creates a request for one person: a list of items, each with a unit, and a deadline. That person gets a private link to their own page, where they enter the figures, save part of their answers, and come back later. A reminder script emails anyone with items still open, then stops when nothing is pending. Every change is recorded, so there is a history of who entered what and when.
+            </p>
 
-          <figure class="case-figure no-border">
+            <figure class="case-figure no-border">
               <video autoplay loop muted playsinline preload="metadata" poster="../images/data-chaser10.webp">
-                  <source src="../images/data-chaser.mp4" type="video/mp4">
+                <source src="../images/data-chaser.mp4" type="video/mp4">
               </video>
-          <figcaption>Screenreording of the request page with progress bar and item statuses</figcaption>
-        </figure>
-        </section>
+              <figcaption>Screen recording of the request page with progress bar and item statuses</figcaption>
+            </figure>
+          </section>
 
-
-        <section class="case-section">
-          <h2>What it does not do yet</h2>
-          <p>
-            Data Chaser is a prototype for one coordinator, which is me. I create requests by editing a file and run the reminder script by hand, and I read the status through database views, not a dashboard. It isn't ready for several people to use at once. The next steps are below.
-          </p>
-        </section>
-
-        <section class="case-section">
-          <h2>Main decisions</h2>
-
-          <div class="case-subsection">
-            <h3>Private links instead of logins</h3>
+          <section class="case-section">
+            <h2>What it does not do yet</h2>
             <p>
-              Asking a client, supplier, or vendor to register an account just to submit an item causes drop-off. Each request has its own unguessable link that opens straight to the items that person owes. The link works until a week after the deadline.
+              Data Chaser is a prototype for one coordinator, which is me. I create requests by editing a file and run the reminder script by hand, and I read the status through database views, not a dashboard. It isn't ready for several people to use at once. The next steps are below.
             </p>
-          </div>
+          </section>
 
-          <div class="case-subsection">
-            <h3>Notes instead of forced answers</h3>
+          <section class="case-section">
+            <h2>Main decisions</h2>
+
+            <div class="case-subsection">
+              <h3>Private links instead of logins</h3>
+              <p>
+                Asking a client, supplier, or vendor to register an account just to submit an item causes drop-off. Each request has its own unguessable link that opens straight to the items that person owes. The link works until a week after the deadline.
+              </p>
+            </div>
+
+            <div class="case-subsection">
+              <h3>Notes instead of forced answers</h3>
+              <p>
+                People often can't provide a figure yet. A note box lets them say why, and emptying a field sends the item back to pending, so a mistake is never permanent. The coordinator can tell the difference between someone who is silent and someone who is blocked.
+              </p>
+            </div>
+
+            <div class="case-subsection">
+              <h3>Staged reminders with a log</h3>
+              <p>
+                Reminders go out a week before the deadline, three days before, on the due date (with the coordinator copied), and three days after. A log prevents duplicates, so running the script twice never sends twice.
+              </p>
+              <figure class="case-figure no-border">
+                <img src="../images/data-chaser7.webp" alt="Screenshot of email">
+                <figcaption>Screenshot of mobile email.</figcaption>
+              </figure>
+            </div>
+
+            <div class="case-subsection">
+              <h3>An audit trail</h3>
+              <p>
+                Every change to a value or note is kept, with the old and new value and the time. In sustainability reporting, assurance providers ask where a number came from, so I wanted that from the start.
+              </p>
+            </div>
+
+            <div class="case-subsection">
+              <h3>A small stack</h3>
+              <p>
+                Python, Flask, and SQLite keep it simple and transparent. Emails go out through Brevo from my own authenticated domain, which gives reminders the best chance of reaching the inbox.
+              </p>
+            </div>
+          </section>
+
+          <section class="case-section">
+            <h2>How I validated and refined</h2>
             <p>
-              People often can't provide a figure yet. A note box lets them say why, and emptying a field sends the item back to pending, so a mistake is never permanent. The coordinator can tell the difference between someone who is silent and someone who is blocked.
+              I modeled the deliverables around recurring bottlenecks from my thesis research and freelance web design onboarding, then tested the full flow myself with test requests, from creation to submission to reminder emails. Testing led to several changes: moving from one link per item to one page per person, adding the note box, keeping a history of edits, and redesigning the page and email together so they feel like one tool. I haven't tested it with real users yet.
             </p>
-          </div>
+          </section>
 
-          <div class="case-subsection">
-            <h3>Staged reminders with a log</h3>
+          <section class="case-section">
+            <h2>What comes next</h2>
             <p>
-              Reminders go out a week before the deadline, three days before, on the due date (with the coordinator copied), and three days after. A log prevents duplicates, so running the script twice never sends twice.
+              First, a small coordinator dashboard with manager logins, so a few real people can try it and tell me what's wrong.
             </p>
-           <figure class="case-figure no-border">
-            <img src="../images/data-chaser7.webp" alt="Screenshot of email">
-            <figcaption>Screenshot of mobile email.</figcaption>
-          </figure>
-          </div>
+          </section>
+        </article>
+      </div>
+    </main>
 
-          <div class="case-subsection">
-            <h3>An audit trail</h3>
-            <p>
-              Every change to a value or note is kept, with the old and new value and the time. In sustainability reporting, assurance providers ask where a number came from, so I wanted that from the start.
-            </p>
-          </div>
+    <nav class="hero-nav on-pink" aria-label="Primary navigation">
+      <a href="../index.html#top" onclick="sessionStorage.setItem('returnToSection', 'top')">Home</a>
+      <a href="../index.html#work" onclick="sessionStorage.setItem('returnToSection', 'work')">Work</a>
+      <a href="#footer">Contact</a>
+    </nav>
+  </div>
 
-          <div class="case-subsection">
-            <h3>A small stack I can fully explain</h3>
-            <p>
-              Python, Flask, and SQLite keep it simple and transparent. Emails go out through Brevo from my own authenticated domain, which gives reminders the best chance of reaching the inbox.
-            </p>
-          </div>
-        </section>
-
-        <section class="case-section">
-          <h2>How I validated and refined</h2>
-          <p>
-            I modeled the deliverables around recurring bottlenecks from my thesis research and freelance web design onboarding, then tested the full flow myself with test requests, from creation to submission to reminder emails. Testing led to several changes: moving from one link per item to one page per person, adding the note box, keeping a history of edits, and redesigning the page and email together so they feel like one tool. I haven't tested it with real users yet.
-          </p>
-        </section>
-
-        <section class="case-section">
-          <h2>What comes next</h2>
-          <p>
-            First, a small coordinator dashboard with manager logins, so a few real people can try it and tell me what's wrong.
-          </p>
-        </section>
-
-        <nav class="case-bottom-nav" aria-label="Case study navigation">
-          <a class="btn secondary" href="../index.html#work">&larr; All Selected Work</a>
-          <a class="btn" href="../index.html#contact">Get in touch</a>
-        </nav>
-      </article>
-    </div>
-  </main>
-
-  <nav class="hero-nav" aria-label="Primary navigation">
-    <a href="../index.html#top" id="nav-slot-1">Home</a>
-    <a href="../index.html#work" id="nav-slot-2">Work</a>
-    <a href="../index.html#about" id="nav-slot-3">About</a>
-  </nav>
-
-  <footer id="footer">
+  <footer id="footer" class="footer-band">
     <div class="container">
-      <p>Emiliano Lopez Alatorre &middot; Helsinki</p>
+      <div class="footer-cta">
+        <h2 id="footer-rotating-phrase" class="footer-prompt">Building<br>something?</h2>
+        <p class="footer-sub">Reach out</p>
+      </div>
+
+      <div class="footer-actions" aria-label="Direct contact links">
+        <button
+          id="copy-email-btn"
+          class="footer-action"
+          type="button"
+          data-user="hello"
+          data-domain="emilianoalatorre.com"
+          aria-label="Copy email address"
+        ></button>
+        <button
+          id="copy-phone-btn"
+          class="footer-action"
+          type="button"
+          data-phone="+358 45 273 9115"
+          aria-label="Copy phone number"
+        >+358 45 273 9115</button>
+        <a
+          class="footer-action"
+          href="https://www.linkedin.com/in/emilianoalatorre/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >LinkedIn ↗</a>
+      </div>
+
+      <div class="footer-meta">
+        <p>Emiliano Alatorre · Helsinki</p>
+        <p class="footer-note">Static site · No cookies or trackers</p>
+      </div>
     </div>
   </footer>
+
+  <script src="../script.js"></script>
 </body>
 </html>

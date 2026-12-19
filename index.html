@@ -3,7 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Emiliano Alatorre — Web Developer &amp; UX</title>
+  <title>Emiliano Alatorre · Web Developer &amp; UX</title>
+  <meta name="description" content="Web designer and developer based in Helsinki. Websites and products built for the people using them.">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://emilianoalatorre.com/">
+  <meta property="og:title" content="Emiliano Alatorre — Web Developer &amp; UX">
+  <meta property="og:description" content="Web designer and developer based in Helsinki. Websites and products built for the people using them.">
+  <meta property="og:image" content="https://emilianoalatorre.com/images/og-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Emiliano Alatorre — Web Developer &amp; UX">
+  <meta name="twitter:description" content="Web designer and developer based in Helsinki. Websites and products built for the people using them.">
+  <meta name="twitter:image" content="https://emilianoalatorre.com/images/og-preview.jpg">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;700&family=Geist:wght@400;500;600&family=Syne:wght@700;800&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
@@ -24,10 +43,9 @@
             </p>
             <p class="hero-line">I am Emiliano,</p>
             <h1 class="hero-line">
-              <span id="hero-role" class="role-word">a web designer</span>
-            <p class="hero-line">based in Helsinki</p>
+              <span id="hero-role" class="role-word">a web designer</span><br>
+              <span class="hero-line">based in Helsinki</span>
             </h1>
-            
 
             <p class="subheadline">
               I make websites and products that work for the people using them. Honestly, what I do is organise information so people know what to do <a class="stealth-link" href="#work">next.</a>
@@ -91,8 +109,6 @@
         </div>
       </section>
 
-
-
       <section id="about" class="reveal">
         <div class="container">
           <h2>About</h2>
@@ -106,42 +122,54 @@
           </blockquote>
         </div>
       </section>
-
-
-      <section id="contact" class="reveal">
-        <div class="container">
-          <h2>Contact</h2>
-          <form id="contact-form" action="#" method="post">
-            <label>
-              Name
-              <input type="text" name="name" placeholder="Your name" required>
-            </label>
-            <label>
-              Email
-              <input type="email" name="email" placeholder="you@example.com" required>
-            </label>
-            <label>
-              Message
-              <textarea name="message" placeholder="Tell me about your project or role..." required></textarea>
-            </label>
-            <button type="submit">Send message</button>
-          </form>
-        </div>
-      </section>
     </main>
 
     <nav class="hero-nav" aria-label="Primary navigation">
       <a href="#work" id="nav-slot-1">Work</a>
       <a href="#about" id="nav-slot-2">About</a>
-      <a href="#contact" id="nav-slot-3">Contact</a>
+      <a href="#footer" id="nav-slot-3">Contact</a>
     </nav>
   </div>
 
-  <footer id="footer">
+  <footer id="footer" class="footer-band">
     <div class="container">
-      <p>Emiliano Lopez Alatorre · Helsinki</p>
+      <div class="footer-cta">
+       <h2 id="footer-rotating-phrase" class="footer-prompt">Building<br>something?</h2>
+        <p class="footer-sub">Reach out</p>
+      </div>
+
+      <div class="footer-actions" aria-label="Direct contact links">
+        <button
+          id="copy-email-btn"
+          class="footer-action"
+          type="button"
+          data-user="hello"
+          data-domain="emilianoalatorre.com"
+          aria-label="Copy email address"
+        ></button>
+        <button
+          id="copy-phone-btn"
+          class="footer-action"
+          type="button"
+          data-phone="+358 45 273 9115"
+          aria-label="Copy phone number"
+        >+358 45 273 9115</button>
+        <a
+          class="footer-action"
+          href="https://www.linkedin.com/in/emilianoalatorre/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >LinkedIn ↗</a>
+      </div>
+
+      <div class="footer-meta">
+        <p>Emiliano Alatorre · Helsinki</p>
+        <p class="footer-note">Zero cookies · Zero trackers</p>
+      </div>
     </div>
   </footer>
+
+
 
   <script src="script.js"></script>
 </body>

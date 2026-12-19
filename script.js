@@ -15,6 +15,13 @@ const roles = [
   "a product designer",
 ];
 
+const footerPhrases = [
+  "Building\nsomething?",
+  "Start a\nproject.",
+  "Say\nhello.",
+  "Let's work\ntogether.",
+];
+
 const preloader = document.getElementById("preloader");
 const preloaderWord = document.getElementById("preloader-word");
 const heroGreeting = document.getElementById("hero-greeting");
@@ -26,6 +33,7 @@ const seenPreloader = sessionStorage.getItem("preloaderSeen") === "1";
 const returnedSection = sessionStorage.getItem("returnToSection");
 const hashSection = window.location.hash ? window.location.hash.slice(1) : "";
 const targetSectionId = returnedSection || hashSection;
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function jumpToSectionImmediately(sectionId) {
   if (!sectionId) return;
@@ -33,9 +41,12 @@ function jumpToSectionImmediately(sectionId) {
   const target = document.getElementById(sectionId);
   if (!target) return;
 
-  // Reveal elements already at or before the destination so nothing stays invisible
   document.querySelectorAll(".reveal").forEach((el) => {
-    if (el.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING || target.contains(el) || el.contains(target)) {
+    if (
+      el.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING ||
+      target.contains(el) ||
+      el.contains(target)
+    ) {
       el.classList.add("visible");
     }
   });
@@ -74,8 +85,7 @@ function revealHero() {
 // 1. Play greeting preloader only once per session; skip when returning from a work page
 if (!preloader || seenPreloader || returnedSection || hashSection) {
   revealHero();
-}
-else {
+} else {
   sessionStorage.setItem("preloaderSeen", "1");
   const introInterval = setInterval(() => {
     index++;
@@ -88,12 +98,9 @@ else {
   }, 400);
 }
 
-
-
-
 // 2. Continuous gentle fade loop on the hero greeting
 function startHeroGreetingLoop() {
-  if (!heroGreeting) return;
+  if (!heroGreeting || prefersReducedMotion) return;
   let heroIndex = 0;
   setInterval(() => {
     heroIndex = (heroIndex + 1) % greetings.length;
@@ -107,7 +114,7 @@ function startHeroGreetingLoop() {
 
 // 2b. Continuous gentle fade loop on the hero role
 function startRoleLoop() {
-  if (!heroRole) return;
+  if (!heroRole || prefersReducedMotion) return;
   let roleIndex = 0;
   setInterval(() => {
     roleIndex = (roleIndex + 1) % roles.length;
@@ -134,7 +141,7 @@ const observer = new IntersectionObserver(
 
 document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
-// 4. Fixed 3-slot contextual nav + ink contrast over pink #work
+// 4. Fixed 3-slot contextual nav + ink contrast over pink sections (#work & #footer)
 const heroNav = document.querySelector(".hero-nav");
 const slot1 = document.getElementById("nav-slot-1");
 const slot2 = document.getElementById("nav-slot-2");
@@ -142,23 +149,23 @@ const slot3 = document.getElementById("nav-slot-3");
 
 const workSec = document.getElementById("work");
 const aboutSec = document.getElementById("about");
-const contactSec = document.getElementById("contact");
+const footerSec = document.getElementById("footer");
 
 const navStates = {
   top: {
     s1: { label: "Work", href: "#work" },
     s2: { label: "About", href: "#about" },
-    s3: { label: "Contact", href: "#contact" },
+    s3: { label: "Contact", href: "#footer" },
   },
   work: {
     s1: { label: "Top", href: "#top" },
     s2: { label: "About", href: "#about" },
-    s3: { label: "Contact", href: "#contact" },
+    s3: { label: "Contact", href: "#footer" },
   },
   about: {
     s1: { label: "Top", href: "#top" },
     s2: { label: "Work", href: "#work" },
-    s3: { label: "Contact", href: "#contact" },
+    s3: { label: "Contact", href: "#footer" },
   },
   contact: {
     s1: { label: "Top", href: "#top" },
@@ -191,11 +198,17 @@ function applyNavState(key) {
   setLinkValue(slot3, state.s3);
 }
 
+function isPointInRect(y, rect) {
+  return rect && y >= rect.top && y <= rect.bottom;
+}
+
 function updateNavOnScroll() {
-  const triggerY = window.innerHeight * 0.45;
+  const triggerY = window.innerHeight * 0.50;
+  const atBottom =
+    window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
 
   let activeKey = "top";
-  if (contactSec && contactSec.getBoundingClientRect().top <= triggerY) {
+  if (atBottom || (footerSec && footerSec.getBoundingClientRect().top <= triggerY)) {
     activeKey = "contact";
   } else if (aboutSec && aboutSec.getBoundingClientRect().top <= triggerY) {
     activeKey = "about";
@@ -204,28 +217,60 @@ function updateNavOnScroll() {
   }
   applyNavState(activeKey);
 
-  // Check if the fixed nav vertical center overlaps the pink #work section
-  if (heroNav && workSec) {
+  if (heroNav) {
     const navRect = heroNav.getBoundingClientRect();
-    const workRect = workSec.getBoundingClientRect();
     const navCenterY = navRect.top + navRect.height / 2;
-    const overWork = navCenterY >= workRect.top && navCenterY <= workRect.bottom;
-    heroNav.classList.toggle("on-pink", overWork);
+    const overPink =
+      isPointInRect(navCenterY, workSec?.getBoundingClientRect()) ||
+      isPointInRect(navCenterY, footerSec?.getBoundingClientRect());
+    heroNav.classList.toggle("on-pink", overPink);
   }
 }
+
 
 window.addEventListener("scroll", updateNavOnScroll, { passive: true });
 window.addEventListener("resize", updateNavOnScroll, { passive: true });
 updateNavOnScroll();
 
-// 5. Contact form handler (placeholder before wiring Brevo/Formspree)
-const contactForm = document.getElementById("contact-form");
-contactForm.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const btn = contactForm.querySelector("button");
-  const originalText = btn.textContent;
-  btn.textContent = "Message ready (wire form endpoint next)";
-  setTimeout(() => {
-    btn.textContent = originalText;
-  }, 3000);
-});
+// 5. Footer rotating CTA + clipboard helpers
+const footerPhraseEl = document.getElementById("footer-rotating-phrase");
+if (footerPhraseEl && !prefersReducedMotion) {
+  let phraseIndex = 0;
+  setInterval(() => {
+    footerPhraseEl.classList.add("is-swapping");
+    setTimeout(() => {
+      phraseIndex = (phraseIndex + 1) % footerPhrases.length;
+      footerPhraseEl.textContent = footerPhrases[phraseIndex];
+      footerPhraseEl.classList.remove("is-swapping");
+    }, 250);
+  }, 2600);
+}
+
+function bindCopyPill(id, getValue) {
+  const btn = document.getElementById(id);
+  if (!btn) return;
+
+  const value = getValue(btn);
+  btn.textContent = value;
+
+  let timerId;
+  btn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(value);
+      btn.textContent = `Copied ${value}`;
+    } catch {
+      btn.textContent = value;
+    }
+    clearTimeout(timerId);
+    timerId = setTimeout(() => {
+      btn.textContent = value;
+    }, 2400);
+  });
+}
+
+bindCopyPill(
+  "copy-email-btn",
+  (btn) => `${btn.dataset.user}@${btn.dataset.domain}`
+);
+
+bindCopyPill("copy-phone-btn", (btn) => btn.dataset.phone);

@@ -128,7 +128,7 @@ h2 {
 .hero-nav {
   --nav-gap: 1rem;
   position: fixed;
-  top: 50%;
+  top: 55%;
   left: calc(50vw + 28.5rem);
   transform: translateY(-50%);
   display: flex;
@@ -170,6 +170,14 @@ h2 {
 }
 
 .hero-nav.on-pink a {
+  color: var(--ink);
+}
+
+body.case-study-page .hero-nav {
+  border-left-color: rgba(47, 45, 48, 0.35);
+}
+
+body.case-study-page .hero-nav a {
   color: var(--ink);
 }
 
@@ -531,24 +539,105 @@ form button {
 }
 
 /* 5. Full-bleed pink Footer */
-#footer {
+#footer.footer-band {
   width: 100%;
+  min-height: 56vh;
+  display: flex;
+  flex-direction: column;
   background: var(--pink);
   color: var(--ink);
-  padding: 2.25rem 0;
+  padding: clamp(4rem, 9vw, 7rem) 0 3rem;
 }
 
-#footer p {
+#footer.footer-band > .container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-cta {
+  margin-bottom: 1.25rem;
+  transform: translateY(-4rem);
+}
+
+#footer .footer-prompt {
+  color: var(--ink);
+  font-family: "Unbounded", "Syne", sans-serif;
+  font-size: clamp(2rem, 4.4vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.05em;
+  margin: 0 0 0.9rem;
+  white-space: pre-line;
+  min-height: calc(2 * 1.08em); /* reserves 2 lines so nothing jumps */
+  display: flex;
+  align-items: flex-end;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+#footer .footer-prompt.is-swapping {
+  opacity: 0;
+  transform: translateY(0.2em);
+}
+
+#footer .footer-sub {
+  margin: 0;
+  color: var(--ink);
+  font-family: "Geist Mono", monospace;
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  opacity: 0.75;
+}
+
+.footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-bottom: 2rem;
+  transform: translateY(-4rem);
+}
+
+#footer .footer-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  font-family: "Geist Mono", monospace;
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.2;
+  text-decoration: none;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid rgba(47, 45, 48, 0.35);
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+#footer .footer-action:hover {
+  background: var(--ink);
+  color: var(--pink);
+  border-color: var(--ink);
+  transform: none;
+}
+
+.footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(47, 45, 48, 0.2);
+}
+
+#footer .footer-meta p {
   margin: 0;
   color: var(--ink);
   font-family: "Geist Mono", monospace;
   font-size: 0.85rem;
-}
-
-/* Focus rings */
-input:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible {
-  outline: 2px solid var(--rose);
-  outline-offset: 4px;
+  opacity: 0.8;
 }
 
 /* Scroll reveal */
@@ -766,8 +855,39 @@ body.case-study-page {
   border-top: 1px solid rgba(47, 45, 48, 0.25);
 }
 
-body.case-study-page #footer {
+body.case-study-page .case-study {
+  padding-bottom: 2rem;
+}
+
+body.case-study-page #footer,
+body.case-study-page #footer.footer-band {
+  border-top: none;
+  min-height: 0;
+  padding-top: 0;
+  padding-bottom: 3rem;
+}
+
+body.case-study-page #footer > .container {
+  max-width: 1120px;
+}
+
+body.case-study-page #footer .footer-cta {
+  transform: none;
+  padding-top: 2rem;
   border-top: 1px solid rgba(47, 45, 48, 0.25);
+  max-width: 836px;
+  width: 100%;
+}
+
+body.case-study-page #footer .footer-actions {
+  transform: none;
+  max-width: 836px;
+  width: 100%;
+}
+
+body.case-study-page #footer .footer-meta {
+  max-width: 836px;
+  width: 100%;
 }
 
 @media (max-width: 768px) {
@@ -779,6 +899,10 @@ body.case-study-page #footer {
 @media (max-width: 600px) {
   .case-study {
     padding: 3rem 0 6.5rem;
+  }
+
+  body.case-study-page .case-study {
+    padding-bottom: 2rem;
   }
 
   .case-meta {
@@ -841,6 +965,11 @@ body.case-study-page #footer {
     border-top-color: rgba(47, 45, 48, 0.24);
   }
 
+  body.case-study-page .hero-nav {
+    background: var(--pink);
+    border-top-color: rgba(47, 45, 48, 0.24);
+  }
+
   .hero-nav a + a::before {
     inset-block: 0;
     inset-block-end: auto;
@@ -853,8 +982,61 @@ body.case-study-page #footer {
     padding-bottom: 7.5rem;
   }
 
-  #footer {
-    padding-bottom: 5.5rem;
+  #footer.footer-band {
+    min-height: auto;
+    padding: 3.5rem 0 6.5rem;
+  }
+
+  body.case-study-page .case-study {
+    padding-bottom: 3rem;
+  }
+
+  body.case-study-page #footer.footer-band {
+    padding-top: 0;
+    padding-bottom: 7.5rem;
+  }
+
+  body.case-study-page #footer .footer-meta {
+    margin-top: 2.25rem;
+  }
+  
+  .footer-cta,
+  .footer-actions {
+    transform: none;
+  }
+
+  .footer-actions {
+    padding-bottom: 1.75rem;
+  }
+
+  .footer-meta {
+    margin-top: 0;
+  }
+}
+
+/* Narrow viewports (<= 900px): reset CTA lift so footer stays balanced above the dock */
+@media (max-width: 900px) {
+  #footer.footer-band {
+    min-height: auto;
+    padding: 3.5rem 0 6.5rem;
+  }
+
+  body.case-study-page #footer.footer-band {
+    padding-top: 0;
+    padding-bottom: 6.5rem;
+  }
+
+  .footer-cta,
+  .footer-actions {
+    transform: none;
+  }
+
+  .footer-actions {
+    padding-bottom: 1.75rem;
+  }
+
+  .footer-meta {
+    margin-top: 0;
   }
 }
 
@@ -908,6 +1090,12 @@ body.case-study-page #footer {
 
   form button {
     justify-self: stretch;
+  }
+
+  .footer-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-bottom: 0;
   }
 }
 
