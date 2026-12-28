@@ -109,7 +109,7 @@ function startHeroGreetingLoop() {
       heroGreeting.textContent = greetings[heroIndex];
       heroGreeting.classList.remove("fading");
     }, 160);
-  }, 2200);
+  }, 2800);
 }
 
 // 2b. Continuous gentle fade loop on the hero role
@@ -123,7 +123,7 @@ function startRoleLoop() {
       heroRole.textContent = roles[roleIndex];
       heroRole.classList.remove("fading");
     }, 160);
-  }, 2200);
+  }, 2800);
 }
 
 // 3. Scroll-triggered reveal animations
@@ -251,7 +251,7 @@ if (footerPhraseEl && !prefersReducedMotion) {
       footerPhraseEl.textContent = footerPhrases[phraseIndex];
       footerPhraseEl.classList.remove("is-swapping");
     }, 250);
-  }, 2600);
+  }, 2800);
 }
 
 function bindCopyPill(id, getValue) {
@@ -289,7 +289,6 @@ const aboutLines = [
   "being creative.",
   "food.",
   "traveling.",
-  "learning about new cultures.",
 ];
 
 const aboutLineEl = document.getElementById("about-rotating-line");
@@ -309,6 +308,7 @@ if (aboutLineEl && !prefersReducedMotion) {
 const aboutGallery = document.getElementById("about-gallery");
 const aboutPhoto = document.getElementById("about-photo");
 const aboutPhotos = [
+  { src: "images/emi3.webp", alt: "Me standing in front of colored ribbons at a museum" }, 
   { src: "images/emi.webp", alt: "Me standing in front of colored ribbons at a museum" },
   { src: "images/emi2.webp", alt: "Me smiling outdoors with coffee on a sunny day in Helsinki" },
   { src: "images/emi7.webp", alt: "Me sculpting another clay vessel at a studio table" },
@@ -316,7 +316,7 @@ const aboutPhotos = [
 
 if (aboutGallery && aboutPhoto && !prefersReducedMotion && aboutPhotos.length > 1) {
   let i = 0;
-  let timer = setInterval(nextPhoto, 2600);
+  let timer = setInterval(nextPhoto, 2800);
 
   function nextPhoto() {
     i = (i + 1) % aboutPhotos.length;
@@ -326,7 +326,7 @@ if (aboutGallery && aboutPhoto && !prefersReducedMotion && aboutPhotos.length > 
 
   function startTimer() {
     clearInterval(timer);
-    timer = setInterval(nextPhoto, 2600);
+    timer = setInterval(nextPhoto, 2800);
   }
 
   aboutGallery.addEventListener("focusin", () => clearInterval(timer));
