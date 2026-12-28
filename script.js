@@ -285,12 +285,11 @@ bindCopyPill("copy-phone-btn", (btn) => btn.dataset.phone);
 
 // 5b. About section rotating aside line
 const aboutLines = [
-  "Outside of work, I love palying sports.",
-  "Outside of work, I love being creative.",
-  "Outside of work, I love food.",
-  "Outside of work, I love traveling.",
-  "And learning about new cultures.",
-  "Btw that´s my cool dog Ulpu!"
+  "going on walks.",
+  "being creative.",
+  "food.",
+  "traveling.",
+  "learning about new cultures.",
 ];
 
 const aboutLineEl = document.getElementById("about-rotating-line");
@@ -306,23 +305,17 @@ if (aboutLineEl && !prefersReducedMotion) {
   }, 2800);
 }
 
-// 6. About gallery photo cycle with hover & keyboard focus freeze
+// 6. About gallery photo cycle (keyboard focus freeze only)
 const aboutGallery = document.getElementById("about-gallery");
 const aboutPhoto = document.getElementById("about-photo");
 const aboutPhotos = [
   { src: "images/emi.webp", alt: "Me standing in front of colored ribbons at a museum" },
-  { src: "images/emi8.webp", alt: "Me sculpting a clay vessel at a studio table" },
   { src: "images/emi2.webp", alt: "Me smiling outdoors with coffee on a sunny day in Helsinki" },
-  { src: "images/emi5.webp", alt: "My partner and I outdoors in sunlight" },
-  { src: "images/emi6.webp", alt: "Me holding Ulpu in a wooded park" },
-  { src: "images/emi4.webp", alt: "Me laying in the beach" },
-  { src: "images/emi1.webp", alt: "Mirror selfie of Emiliano Alatorre with glasses and an indoor plant" },
   { src: "images/emi7.webp", alt: "Me sculpting another clay vessel at a studio table" },
 ];
 
 if (aboutGallery && aboutPhoto && !prefersReducedMotion && aboutPhotos.length > 1) {
   let i = 0;
-  let pausedByFocus = false;
   let timer = setInterval(nextPhoto, 2600);
 
   function nextPhoto() {
@@ -336,18 +329,6 @@ if (aboutGallery && aboutPhoto && !prefersReducedMotion && aboutPhotos.length > 
     timer = setInterval(nextPhoto, 2600);
   }
 
-  aboutGallery.addEventListener("pointerenter", () => clearInterval(timer));
-  aboutGallery.addEventListener("pointerleave", () => {
-    if (!pausedByFocus) startTimer();
-  });
-
-  aboutGallery.addEventListener("focusin", () => {
-    pausedByFocus = true;
-    clearInterval(timer);
-  });
-
-  aboutGallery.addEventListener("focusout", () => {
-    pausedByFocus = false;
-    startTimer();
-  });
+  aboutGallery.addEventListener("focusin", () => clearInterval(timer));
+  aboutGallery.addEventListener("focusout", startTimer);
 }
