@@ -287,7 +287,7 @@ bindCopyPill("copy-phone-btn", (btn) => btn.dataset.phone);
 const aboutLines = [
   "going on walks.",
   "being creative.",
-  "food.",
+  "cooking.",
   "traveling.",
 ];
 
@@ -308,7 +308,7 @@ if (aboutLineEl && !prefersReducedMotion) {
 const aboutGallery = document.getElementById("about-gallery");
 const aboutPhoto = document.getElementById("about-photo");
 const aboutPhotos = [
-  { src: "images/emi3.webp", alt: "Me standing in front of colored ribbons at a museum" }, 
+  { src: "images/emi3.webp", alt: "Me standing in front of a darts board" }, 
   { src: "images/emi.webp", alt: "Me standing in front of colored ribbons at a museum" },
   { src: "images/emi2.webp", alt: "Me smiling outdoors with coffee on a sunny day in Helsinki" },
   { src: "images/emi7.webp", alt: "Me sculpting another clay vessel at a studio table" },
